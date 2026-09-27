@@ -6,6 +6,7 @@ Free study guides from my 1:1 tutoring, each with review problems and full solut
 
 | Course | Folder | What's in it |
 |---|---|---|
+| **Data 140: Probability for Data Science** (UC Berkeley) | [`data140/`](data140/) | The Midterm 1 set (Fall 2026): six PDFs, from a full study guide and two practice midterms to a last-minute review. [Start here.](data140/README.md) |
 | **Data 8: Foundations of Data Science** (UC Berkeley) | [`data8/`](data8/) | [Study guide](data8/data8_uc_berkeley_study_guide_2025.pdf) (2025) |
 | **Math 53: Multivariate Calculus** (UC Berkeley) | [`math53/`](math53/) | Stewart Sections 13.1 to 16.1 [review problems with solutions](math53/_UC_Berkeley_Math_53__Multivariate_Calculus_Review_Problems_13_1_to_16_1.pdf) |
 | **Statistics for Data Science** | [`stats/`](stats/) | *Introduction to Mathematical Statistics*, 8th Edition, by Robert Hogg, Joseph McKean, and Allen Craig: [review questions with solutions](stats/Intro_to_Statistics_for_Data_Science.pdf) |
