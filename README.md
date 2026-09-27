@@ -1,19 +1,21 @@
-# Study Guides 
+# Study Guides
 
-Various study guides that have come from me privately tutoring.
+Free study guides from my 1:1 tutoring, each with review problems and full solutions. Every PDF opens right here on GitHub.
 
-## Topics 
+## Courses
 
-**Multivariate Calculus**
+| Course | Folder | What's in it |
+|---|---|---|
+| **Data 8: Foundations of Data Science** (UC Berkeley) | [`data8/`](data8/) | [Study guide](data8/data8_uc_berkeley_study_guide_2025.pdf) (2025) |
+| **Math 53: Multivariate Calculus** (UC Berkeley) | [`math53/`](math53/) | Stewart Sections 13.1 to 16.1 [review problems with solutions](math53/_UC_Berkeley_Math_53__Multivariate_Calculus_Review_Problems_13_1_to_16_1.pdf) |
+| **Statistics for Data Science** | [`stats/`](stats/) | *Introduction to Mathematical Statistics*, 8th Edition, by Robert Hogg, Joseph McKean, and Allen Craig: [review questions with solutions](stats/Intro_to_Statistics_for_Data_Science.pdf) |
 
-Stewart Sections 13.1 to 16.1 Multivariate Calculus [review questions with solutions](_UC_Berkeley_Math_53__Multivariate_Calculus_Review_Problems_13_1_to_16_1.pdf)
+More topics are on the way: Bayesian statistics, machine learning and deep learning, and natural language processing and large language models.
 
-**Statistics for Data Science**
+## Want 1:1 help?
 
-Introduction to Mathematical Statistics, 8th Edition by Robert Hogg, Joseph McKean, and Allen Craig [review questions with solutions](Intro_to_Statistics_for_Data_Science.pdf)
+I'm a PhD candidate at UC Berkeley, and I tutor probability, statistics, data science, and math. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).
 
-**Bayesian Statistics** 
+## License
 
-**Machine Learning & Deep Learning**
-
-**Natural Language Processing & Large Language Models**
+GPL-3.0. See [LICENSE](LICENSE).
