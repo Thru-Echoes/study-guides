@@ -8,8 +8,8 @@ Free study guides for UC Berkeley Data 8 (Data8), Data C88C (C88C), Data 140 (Da
 
 | Course | Also listed as | What's inside | Folder |
 |---|---|---|---|
-| **Data 140 (Data140): Probability for Data Science** | Data C140, Stat C140 | Midterm 1 study guide, two practice midterms with step-by-step solutions, and a last-minute review (Fall 2026) | [`data140/`](data140/) |
-| **Data C88C (C88C): Computational Structures in Data Science** | CS C88C (formerly CS 88). Much of it also fits CS 61A. | Midterm 1 last-minute review of Python surprises: linked lists, copies, `print` vs. `return`, and recursion bugs (Fall 2026) | [`datac88c/`](datac88c/) |
+| **Data 140 (Data140): Probability for Data Science** | Data C140, Stat C140 | **New:** final practice and final tips and pitfalls for the December 15 final. Also the Midterm 1 study guide, two practice midterms with step-by-step solutions, and a last-minute review (Fall 2026) | [`data140/`](data140/) |
+| **Data C88C (C88C): Computational Structures in Data Science** | CS C88C (formerly CS 88). Much of it also fits CS 61A. | **New:** final practice and final tips and pitfalls for the December 16 final, covering lists, classes, linked lists, trees, iterators, and SQL. Also a Midterm 1 last-minute review (Fall 2026) | [`datac88c/`](datac88c/) |
 | **Data 8 (Data8): Foundations of Data Science** | Data C8, CS C8, Stat C8, Info C8 | Study guide with practice problems and solutions (2025) | [`data8/`](data8/) |
 | **Math 53: Multivariate Calculus** | | Review problems with solutions for Stewart Sections 13.1 to 16.1 | [`math53/`](math53/) |
 | **Statistics for Data Science** | | Review questions with solutions for Hogg, McKean, and Craig, *Introduction to Mathematical Statistics*, 8th Edition | [`stats/`](stats/) |
