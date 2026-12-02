@@ -1,6 +1,8 @@
 # Data C88C Midterm 1 (UC Berkeley, Fall 2026)
 
-Free review for Data C88C, Computational Structures in Data Science. Every example is original.
+Free review for UC Berkeley Data C88C (C88C), Computational Structures in Data Science, also listed as CS C88C and formerly CS 88. Every example is original.
+
+**Taking CS 61A?** Data C88C and CS 61A both use the *Composing Programs* textbook, so most of this review (names and objects, functions, recursion, linked lists, and objects) applies to CS 61A as well. This guide is my own and isn't affiliated with or endorsed by either course.
 
 | PDF | What it is |
 |---|---|
@@ -22,4 +24,4 @@ Cover each answer box and fill in the blanks first. Then read the rule. On exam 
 
 ## Want 1:1 help?
 
-I tutor Data C88C one on one. **Bring a classmate, and you each get 50% off a session.** When a friend you refer books a session with me, you each get 50% off a one-hour session. Limit: 5 discounted hours per person. Offer ends December 1, 2026. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring), or email omuellerklein@berkeley.edu to book directly.
+I tutor Data C88C one on one. **Bring a classmate, and you each get 50% off a session.** When a friend you refer books a session with me, you each get 50% off a one-hour session. Limit: 5 discounted hours per person. Offer ends December 18, 2026. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring), or email omuellerklein@berkeley.edu to book directly.

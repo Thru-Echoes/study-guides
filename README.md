@@ -1,22 +1,26 @@
-# Study Guides
+# UC Berkeley Study Guides: Free Practice Problems with Solutions
 
-Free study guides from my 1:1 tutoring, each with review problems and full solutions. Every PDF opens right here on GitHub.
+Free study guides for UC Berkeley Data 8 (Data8), Data C88C (C88C), Data 140 (Data140), and Math 53, plus a statistics review. Each one has practice problems with step-by-step solutions, written from my 1:1 tutoring. Every PDF opens right here on GitHub, with no sign-up.
+
+**Which textbooks?** The Data 8 guides follow *Computational and Inferential Thinking* by Ani Adhikari, John DeNero, and David Wagner. The Data C88C guides follow *Composing Programs*, which UC Berkeley CS 61A uses too, so they cover much of CS 61A. The Data 140 guides follow *Probability for Data Science* by Ani Adhikari and Jim Pitman. These guides are my own and aren't affiliated with or endorsed by any course.
 
 ## Courses
 
-| Course | Folder | What's in it |
-|---|---|---|
-| **Data 140: Probability for Data Science** (UC Berkeley) | [`data140/`](data140/) | The Midterm 1 set (Fall 2026): six PDFs, from a full study guide and two practice midterms to a last-minute review. [Start here.](data140/README.md) |
-| **Data C88C: Computational Structures in Data Science** (UC Berkeley) | [`datac88c/`](datac88c/) | Midterm 1 (Fall 2026): a [Last-Minute Review](datac88c/datac88c_uc_berkeley_midterm1_last_minute_review_2026.pdf) of Python surprises (linked lists in and out of functions, copies, `print` vs. `return`, recursion bugs) and how to build up a hard solution from easy ones. [Start here.](datac88c/README.md) |
-| **Data 8: Foundations of Data Science** (UC Berkeley) | [`data8/`](data8/) | [Study guide](data8/data8_uc_berkeley_study_guide_2025.pdf) (2025) |
-| **Math 53: Multivariate Calculus** (UC Berkeley) | [`math53/`](math53/) | Stewart Sections 13.1 to 16.1 [review problems with solutions](math53/_UC_Berkeley_Math_53__Multivariate_Calculus_Review_Problems_13_1_to_16_1.pdf) |
-| **Statistics for Data Science** | [`stats/`](stats/) | *Introduction to Mathematical Statistics*, 8th Edition, by Robert Hogg, Joseph McKean, and Allen Craig: [review questions with solutions](stats/Intro_to_Statistics_for_Data_Science.pdf) |
+| Course | Also listed as | What's inside | Folder |
+|---|---|---|---|
+| **Data 140 (Data140): Probability for Data Science** | Data C140, Stat C140 | Midterm 1 study guide, two practice midterms with step-by-step solutions, and a last-minute review (Fall 2026) | [`data140/`](data140/) |
+| **Data C88C (C88C): Computational Structures in Data Science** | CS C88C (formerly CS 88). Much of it also fits CS 61A. | Midterm 1 last-minute review of Python surprises: linked lists, copies, `print` vs. `return`, and recursion bugs (Fall 2026) | [`datac88c/`](datac88c/) |
+| **Data 8 (Data8): Foundations of Data Science** | Data C8, CS C8, Stat C8, Info C8 | Study guide with practice problems and solutions (2025) | [`data8/`](data8/) |
+| **Math 53: Multivariate Calculus** | | Review problems with solutions for Stewart Sections 13.1 to 16.1 | [`math53/`](math53/) |
+| **Statistics for Data Science** | | Review questions with solutions for Hogg, McKean, and Craig, *Introduction to Mathematical Statistics*, 8th Edition | [`stats/`](stats/) |
 
-More topics are on the way: Bayesian statistics, machine learning and deep learning, and natural language processing and large language models.
+The Data 8, Data C88C, and Data 140 folders each have a README with the topics covered and links to every PDF. Longer write-ups live on the [OliverTutor.me blog](https://www.olivertutor.me/blog).
 
 ## Want 1:1 help?
 
-I'm a PhD candidate at UC Berkeley, and I tutor probability, statistics, data science, and math. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).
+I'm Oliver Muellerklein, a PhD candidate at UC Berkeley, and I tutor probability, statistics, data science, Python, and math. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).
+
+Studying with classmates? Book together and you each get 50% off a one-hour session, for up to 5 discounted hours per person, through December 18, 2026.
 
 ## License
 
