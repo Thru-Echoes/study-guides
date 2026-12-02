@@ -1,4 +1,4 @@
-# Data 140 Study Guides (UC Berkeley, Fall 2026)
+# Data 140 (Stat C140) Study Guides: UC Berkeley Final and Midterm Practice
 
 Free final and midterm practice for UC Berkeley Data 140 (Data140), Probability for Data Science, also listed as Data C140 and Stat C140. The guides follow *Probability for Data Science* by Ani Adhikari and Jim Pitman. Every problem is original, and all the data is made up.
 
@@ -26,6 +26,58 @@ Free final and midterm practice for UC Berkeley Data 140 (Data140), Probability 
 - **The variance decomposition has two terms.** Var(Y) = E(Var(Y | X)) + Var(E(Y | X)).
 - **Draw the region before you integrate.** The limits come from the picture.
 - **Update a beta by adding counts.** A beta (2, 8) prior and 9 successes in 30 trials give a beta (11, 29) posterior. Its mean is 11/40, and its mode (the MAP) is 10/38, so give the one that's asked for.
+
+### Sample problems with step-by-step solutions
+
+**Conditioning (Final Practice 3.2).** A recruiter emails 40 candidates. Each candidate replies with chance 0.5, independently of the others. Each candidate who replies is offered an interview with chance 0.3, independently of everything else. Let $R$ be the number who reply and $I$ the number interviewed.
+
+- a. Find $E(I \mid R)$.
+- b. Find $E(I)$.
+- c. Use conditioning to find $\text{Var}(I)$.
+- d. Name the distribution of $I$ and give its parameters, then use it to check (c).
+
+<details>
+<summary><strong>Step-by-step solution</strong></summary>
+
+**Answers:** (a) $0.3R$. (b) 6. (c) 5.1. (d) Binomial $(40, 0.15)$, with variance $40 \times 0.15 \times 0.85 = 5.1$.
+
+**How you'd know to start:** $I$ happens in two stages, and the second stage is easy once you know the first. "Given $R$" is the move: condition on the first stage.
+
+1. **(a)** Given $R = r$, each of the $r$ repliers is interviewed with chance 0.3, so $I$ given $R = r$ is binomial $(r, 0.3)$. Its mean is $0.3r$, so $E(I \mid R) = 0.3R$. It's a random variable, a function of $R$.
+2. **(b)** $R$ is binomial $(40, 0.5)$ with mean 20. By iterated expectation, $E(I) = E(0.3R) = 0.3 \times 20 = 6$.
+3. **(c), the first term.** $\text{Var}(I \mid R) = R(0.3)(0.7) = 0.21R$, so $E(\text{Var}(I \mid R)) = 0.21 \times 20 = 4.2$.
+4. **(c), the second term.** $\text{Var}(E(I \mid R)) = \text{Var}(0.3R) = 0.09 \times \text{Var}(R) = 0.09 \times 10 = 0.9$.
+5. **(c), add them.** $\text{Var}(I) = 4.2 + 0.9 = 5.1$.
+6. **(d)** Look at one candidate. Being interviewed means "replied and then was offered," with chance $0.5 \times 0.3 = 0.15$, independently across the 40 candidates. So $I$ is binomial $(40, 0.15)$, and its variance $40 \times 0.15 \times 0.85 = 5.1$ matches.
+
+**Trap:** $\text{Var}(0.3R)$ is $0.09\,\text{Var}(R)$, not $0.3\,\text{Var}(R)$. Constants come out of a variance squared.
+
+</details>
+
+**Joint densities (Final Practice 4.2).** The pair $(X, Y)$ is spread over the triangle $0 < x < y < 1$ with joint density $f(x, y) = 6x$ there.
+
+- a. Find the marginal density of $Y$, then name its distribution with parameters.
+- b. Find the marginal density of $X$, then name its distribution with parameters.
+- c. Is $X$ independent of $Y$? Give a reason.
+- d. Find $P(Y > 2X)$.
+- e. Find $E(Y - X)$.
+
+<details>
+<summary><strong>Step-by-step solution</strong></summary>
+
+**Answers:** (a) $3y^2$ on $(0, 1)$, beta $(3, 1)$. (b) $6x(1 - x)$ on $(0, 1)$, beta $(2, 2)$. (c) No. (d) $1/4$. (e) $1/4$.
+
+**How you'd know to start:** every joint-density question starts with a picture. Draw the unit square, shade the triangle above the diagonal, and read the limits off the picture.
+
+1. **(a)** Fix $y$ and integrate out $x$, which runs from 0 to $y$: $f_Y(y) = \int_0^y 6x\,dx = 3y^2$ for $0 < y < 1$. That's proportional to $y^{3-1}(1-y)^{1-1}$, so it's beta $(3, 1)$.
+2. **(b)** Fix $x$ and integrate out $y$, which runs from $x$ to 1: $f_X(x) = \int_x^1 6x\,dy = 6x(1 - x)$. That's proportional to $x^{2-1}(1-x)^{2-1}$, so it's beta $(2, 2)$.
+3. **(c)** No. The product $f_X(x) f_Y(y)$ is positive at $(0.8, 0.2)$, but the joint density is 0 there because $x > y$. A support that isn't a rectangle rules out independence, whatever the formula looks like.
+4. **(d)** $Y > 2X$ means $x < y/2$: $\int_0^1 \int_0^{y/2} 6x\,dx\,dy = \int_0^1 \frac{3y^2}{4}\,dy = \frac{1}{4}$.
+5. **(e)** No integral needed. Use the means of the two betas: $E(Y) = \frac{3}{4}$ and $E(X) = \frac{1}{2}$, so $E(Y - X) = \frac{1}{4}$.
+
+**Trap:** the formula $6x$ has no $y$ in it, which tempts people to say "it factors, so they're independent." Independence needs the product form and a rectangular region.
+
+</details>
 
 ## Midterm 1: six PDFs covering Chapters 1 through 9
 

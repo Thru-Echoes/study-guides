@@ -1,8 +1,8 @@
-# Data C88C Study Guides (UC Berkeley, Fall 2026)
+# Data C88C (CS C88C) Study Guides: UC Berkeley Final and Midterm Practice
 
 Free final and midterm review for UC Berkeley Data C88C (C88C), Computational Structures in Data Science, also listed as CS C88C and formerly CS 88. Every problem is original, and all the data is made up.
 
-**Taking CS 61A?** Data C88C and CS 61A both use the *Composing Programs* textbook, so most of this review (names and objects, functions, recursion, linked lists, and objects) applies to CS 61A as well. This guide is my own and isn't affiliated with or endorsed by either course.
+**Taking CS 61A?** Data C88C and CS 61A both use the *Composing Programs* textbook, so most of this practice applies to CS 61A as well. See the [CS 61A page](../cs61a/) for a topic-by-topic map. These guides are my own and aren't affiliated with or endorsed by either course.
 
 ## Final exam: Wednesday, December 16, 11:30am to 2:30pm
 
@@ -41,6 +41,105 @@ None
 ```
 
 `extend` changes `s`, then hands back `None`, and that `None` gets appended. List-changing methods return `None`.
+
+### Sample problems with step-by-step solutions
+
+**A tree problem (Final Practice 4.2).** Mutate `t` so that every node with fewer than `k` branches gets new leaves labeled `v` until it has exactly `k`. Return how many leaves were added. New leaves shouldn't get leaves of their own.
+
+```python
+def fill_to(t, k, v):
+    """
+    >>> t = Tree(1, [Tree(2), Tree(3, [Tree(4), Tree(5)])])
+    >>> fill_to(t, 2, 0)
+    6
+    >>> [b.label for b in t.branches[0].branches]
+    [0, 0]
+    """
+    added = 0
+    for b in t.branches:
+        added += ___[A]___
+    while ___[B]___:
+        t.branches.append(___[C]___)
+        added += 1
+    return added
+```
+
+<details>
+<summary><strong>Step-by-step solution</strong></summary>
+
+**How you'd know to start:** "mutate" plus "return how many" means doing both in one pass. Recurse into each branch and add up what it reports, then fix this node and count what you added.
+
+1. **[A]** Each branch fills itself and reports its count: `fill_to(b, k, v)`.
+2. **[B] and [C]** While this node is short of `k`, append a new leaf: `len(t.branches) < k` and `Tree(v)`. Append a new `Tree` each time.
+3. **Check the example.** Nodes 2, 4, and 5 each get two leaves, and the root and node 3 already have two. That's 6.
+
+**Why the order matters:** the `for` loop visits whatever is in `t.branches` at that moment. If you add the leaves first, the loop visits the new leaves too, fills them, then fills their new leaves, forever, and you get a `RecursionError`.
+
+**Trap:** `t.branches.append(v)` puts a number where a tree should be. Append `Tree(v)`.
+
+</details>
+
+**A SQL problem (Final Practice 6.3).** The `trails` table has one row per trail, and `hikes` has one row per hike.
+
+| name | park | miles | climb |
+|---|---|---|---|
+| Ridge Loop | Tilden | 4.2 | 900 |
+| Lake Path | Tilden | 2.0 | 100 |
+| Redwood Run | Joaquin | 5.5 | 1200 |
+| Fern Walk | Joaquin | 1.5 | 150 |
+| Summit Trail | Diablo | 7.0 | 2500 |
+| Creek Trail | Diablo | 3.0 | 400 |
+
+| hiker | trail | hours |
+|---|---|---|
+| Ana | Ridge Loop | 2.0 |
+| Ana | Summit Trail | 4.5 |
+| Bo | Lake Path | 1.0 |
+| Bo | Fern Walk | 0.5 |
+| Cy | Redwood Run | 3.0 |
+| Cy | Ridge Loop | 2.5 |
+| Di | Summit Trail | 5.0 |
+| Di | Creek Trail | 1.5 |
+| Ana | Fern Walk | 0.5 |
+| Di | Fern Walk | 1.0 |
+
+Fill in the blanks so the query returns each hiker's total miles as `total`, only for hikers with more than 8 total miles, biggest first.
+
+```sql
+SELECT hiker, ___[A]___
+FROM hikes JOIN trails ON trail = name
+___[B]___
+___[C]___
+ORDER BY total DESC;
+```
+
+<details>
+<summary><strong>Step-by-step solution</strong></summary>
+
+**How you'd know to start:** "each hiker's total" means one output row per hiker, so `GROUP BY hiker` with `SUM`. "Only hikers with more than 8 total" is a condition on the group's total, and conditions on groups go in `HAVING`.
+
+1. **Picture the join first.** Each hike row gets its trail's miles. Ana has three hikes: 4.2, 7.0, and 1.5.
+2. **[A]** Add the miles in each group and name the column: `SUM(miles) AS total`. The name matters because `ORDER BY total` uses it.
+3. **[B]** One group per hiker: `GROUP BY hiker`.
+4. **[C]** Filter whole groups by their sum: `HAVING SUM(miles) > 8`. `WHERE miles > 8` can't do this. `WHERE` runs before grouping and looks at one hike at a time, and no single trail is over 8 miles.
+
+```sql
+SELECT hiker, SUM(miles) AS total
+FROM hikes JOIN trails ON trail = name
+GROUP BY hiker
+HAVING SUM(miles) > 8
+ORDER BY total DESC;
+```
+
+| hiker | total |
+|---|---|
+| Ana | 12.7 |
+| Di | 11.5 |
+| Cy | 9.7 |
+
+**Check Bo.** Lake Path (2.0) plus Fern Walk (1.5) is 3.5, so `HAVING` drops him.
+
+</details>
 
 ## Midterm 1
 

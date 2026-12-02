@@ -10,11 +10,24 @@ Free study guides for UC Berkeley Data 8 (Data8), Data C88C (C88C), Data 140 (Da
 |---|---|---|---|
 | **Data 140 (Data140): Probability for Data Science** | Data C140, Stat C140 | **New:** final practice and final tips and pitfalls for the December 15 final. Also the Midterm 1 study guide, two practice midterms with step-by-step solutions, and a last-minute review (Fall 2026) | [`data140/`](data140/) |
 | **Data C88C (C88C): Computational Structures in Data Science** | CS C88C (formerly CS 88). Much of it also fits CS 61A. | **New:** final practice and final tips and pitfalls for the December 16 final, covering lists, classes, linked lists, trees, iterators, and SQL. Also a Midterm 1 last-minute review (Fall 2026) | [`datac88c/`](datac88c/) |
+| **CS 61A: Structure and Interpretation of Computer Programs** | Overlaps with Data C88C | A topic-by-topic map of the Data C88C practice that fits CS 61A (lists, classes, linked lists, trees, iterators, SQL), with a sample iterator problem | [`cs61a/`](cs61a/) |
 | **Data 8 (Data8): Foundations of Data Science** | Data C8, CS C8, Stat C8, Info C8 | Study guide with practice problems and solutions (2025) | [`data8/`](data8/) |
 | **Math 53: Multivariate Calculus** | | Review problems with solutions for Stewart Sections 13.1 to 16.1 | [`math53/`](math53/) |
 | **Statistics for Data Science** | | Review questions with solutions for Hogg, McKean, and Craig, *Introduction to Mathematical Statistics*, 8th Edition | [`stats/`](stats/) |
 
-The Data 8, Data C88C, and Data 140 folders each have a README with the topics covered and links to every PDF. Longer write-ups live on the [OliverTutor.me blog](https://www.olivertutor.me/blog).
+Every course folder has a README with the topics covered, sample problems with step-by-step solutions, and links to every PDF. Longer write-ups live on the [OliverTutor.me blog](https://www.olivertutor.me/blog).
+
+## Find a guide by any course name
+
+UC Berkeley lists some courses under more than one department, so use whichever name you know.
+
+| If you're taking | Start here |
+|---|---|
+| Data 8, Data C8, CS C8, Stat C8, or Info C8 | [`data8/`](data8/) |
+| Data C88C, CS C88C, or CS 88 | [`datac88c/`](datac88c/) |
+| CS 61A | [`cs61a/`](cs61a/), which maps CS 61A topics to the Data C88C practice |
+| Data 140, Data C140, Stat C140, or Prob 140 | [`data140/`](data140/) |
+| Math 53 | [`math53/`](math53/) |
 
 ## Want 1:1 help?
 
