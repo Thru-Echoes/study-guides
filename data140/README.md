@@ -1,6 +1,6 @@
 # Data 140 Midterm 1 (UC Berkeley, Fall 2026)
 
-Six free PDFs for Data 140, Probability for Data Science, covering Chapters 1 through 9 of the Adhikari and Pitman textbook. Every problem is original.
+Six free PDFs for UC Berkeley Data 140 (Data140), Probability for Data Science, also listed as Data C140 and Stat C140, covering Chapters 1 through 9 of the Adhikari and Pitman textbook. Every problem is original.
 
 **The night before or the day of the exam?** Open the [Last-Minute Review](data140_uc_berkeley_midterm1_last_minute_review_2026.pdf): the distribution cheat sheet, Chapter 9 and the algebra moves in plain English, the trap list, and an exam-day plan.
 
@@ -34,3 +34,5 @@ Every solution move has a label that says where it comes from. `ch2.move1` is th
 ## Want 1:1 help?
 
 I tutor Data 140 one on one. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).
+
+Studying with classmates? Book together and you each get 50% off a one-hour session, for up to 5 discounted hours per person, through December 18, 2026.
