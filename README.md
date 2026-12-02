@@ -37,4 +37,4 @@ Studying with classmates? Book together and you each get 50% off a one-hour sess
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+These study guides are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You're welcome to share, print, and adapt them, including for your own students, as long as you credit Oliver Muellerklein and link back to this repo.
