@@ -18,6 +18,67 @@ Free practice for UC Berkeley Data 8 (Data8), Foundations of Data Science, also 
 5. Neighbors and fitting use the training set. Accuracy uses the test set.
 6. P(A given B) isn't P(B given A). Draw the tree.
 
+## Where the points have been on past Data 8 finals
+
+I went through every question on the last 10 Data 8 finals (Fall 2021 to Spring 2026, 577 scored parts) and split each question's points across the subtopics it tests. One question can count toward more than one subtopic. For example, a code question that filters a table and then finds a residual counts partly as tables and partly as residuals. Each final's shares add up to 100%.
+
+### By topic
+
+| Topic | Average share of points | Median | SD across finals |
+|---|---|---|---|
+| Python and tables | 20.6% | 20.7% | 7.5 |
+| Regression | 16.5% | 16.9% | 4.1 |
+| Estimation (bootstrap and confidence intervals) | 14.4% | 13.5% | 4.7 |
+| Classification (nearest neighbors) | 12.0% | 12.1% | 3.9 |
+| Hypothesis testing | 7.8% | 7.7% | 3.2 |
+| Bayes and conditional probability | 7.7% | 8.2% | 4.6 |
+| Visualization | 6.3% | 5.0% | 4.4 |
+| Probability and simulation | 5.1% | 4.3% | 3.1 |
+| Center, spread, the normal curve, and the CLT | 4.8% | 5.4% | 1.8 |
+| A/B testing and causality | 2.7% | 2.4% | 1.8 |
+| Data science context and projects | 2.1% | 1.7% | 2.3 |
+
+### The biggest subtopics
+
+| Subtopic | Average share of points | Median | SD across finals | On how many of the 10 finals |
+|---|---|---|---|---|
+| The regression line: slope, intercept, units, and predictions | 6.5% | 7.0% | 2.8 | 10 |
+| Residuals and residual plots | 4.7% | 4.7% | 2.1 | 10 |
+| Nearest neighbors: predicting by majority vote | 4.7% | 5.1% | 2.1 | 10 |
+| Array operations, comparisons, and reductions | 4.7% | 3.5% | 2.8 | 10 |
+| Bayes' rule: prior, likelihood, and posterior | 4.3% | 4.5% | 2.4 | 10 |
+| Distances between rows, standard units, and finding neighbors | 3.7% | 3.9% | 2.5 | 8 |
+| Conditional probability and tree diagrams | 3.5% | 3.4% | 2.7 | 8 |
+| Interval width, the normal approximation, and sample size | 3.5% | 3.7% | 1.6 | 9 |
+| What a confidence interval means | 3.4% | 2.7% | 2.0 | 10 |
+| Bootstrap resampling | 3.3% | 3.2% | 1.8 | 10 |
+| Building tables and accessing columns | 3.2% | 2.9% | 2.0 | 10 |
+| Probability rules: multiply, add, complement, and "at least one" | 3.2% | 2.7% | 2.7 | 8 |
+| Training and test sets, accuracy, and overfitting | 3.2% | 3.4% | 1.2 | 10 |
+| Filtering, sorting, and taking rows | 3.1% | 3.3% | 1.5 | 10 |
+| `group` and aggregating | 2.5% | 2.6% | 1.6 | 9 |
+| Choosing and coding the right chart | 2.5% | 2.4% | 2.2 | 7 |
+
+A few things stand out. Nearest neighbors adds up to about 12% of points, more than all of hypothesis testing. Interpreting a p-value shows up on 8 of the 10 finals, but usually as one quick question worth about 1% of points. Code questions count partly toward Python and tables, which is why that topic is the largest.
+
+### My hunch for this final
+
+I have a feeling this final may put more weight on the subtopics below than past finals have. This is my own speculation, not knowledge of the actual exam. Every subtopic in the tables above is still worth studying at its usual weight.
+
+![Data 8 final: subtopics that may get more emphasis this time](data8_final_points_more_emphasis.png)
+
+| Subtopic | Average over the last 10 finals | My hunch for this final |
+|---|---|---|
+| Bayes' rule | 4.3% | 6.8% |
+| Residuals and residual plots | 4.7% | 6.7% |
+| Histograms: density and area | 1.2% | 6.7% |
+| Interval width and sample size | 3.5% | 5.5% |
+| Reading what a chart shows and doesn't show | 1.6% | 5.4% |
+| Probability rules | 3.2% | 5.0% |
+| Grouping and aggregating tables | 2.5% | 4.3% |
+
+**How the shares were found:** each question was rated more than once, independently, against a fixed list of 45 subtopics, and each rating split the question's points across the subtopics it tests. The independent ratings agree on a question's main subtopic for about 88% of points. The 10-final averages are steady, but a single final's share for one subtopic can rest on one question.
+
 ## Practice by textbook chapter
 
 One practice set per chapter of *Computational and Inferential Thinking*. In each set, the first four problems (1.1 to 1.4) have step-by-step solutions. Part 1 builds the core ideas, and the later parts are written like exam questions. There's no Chapter 14 set yet.
