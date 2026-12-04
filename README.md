@@ -15,7 +15,7 @@ Free study guides for UC Berkeley Data 8 (Data8), Data C88C (C88C), Data 140 (Da
 | **Math 53: Multivariate Calculus** | | Review problems with solutions for Stewart Sections 13.1 to 16.1 | [`math53/`](math53/) |
 | **Statistics for Data Science** | | Review questions with solutions for Hogg, McKean, and Craig, *Introduction to Mathematical Statistics*, 8th Edition | [`stats/`](stats/) |
 
-Every course folder has a README with the topics covered, sample problems with step-by-step solutions, and links to every PDF. Longer write-ups live on the [OliverTutor.me blog](https://www.olivertutor.me/blog).
+Every course folder has a README with the topics covered, sample problems with step-by-step solutions, and links to every PDF. The Data 8 chapter sets and the Data 8 and Data 140 finals each have one hard problem worked in full as a readable page: the big idea, a picture, and why each option is right or wrong. Start with the [Data 8 final walkthrough](data8/data8_uc_berkeley_final_walkthrough_tvd_hypothesis_test_2026.md), the [Data 8 chapter walkthroughs](data8/#practice-by-textbook-chapter), or the [Data 140 final walkthrough](data140/data140_uc_berkeley_final_walkthrough_beta_binomial_posterior_2026.md). Longer write-ups live on the [OliverTutor.me blog](https://www.olivertutor.me/blog).
 
 ## Find a guide by any course name
 
