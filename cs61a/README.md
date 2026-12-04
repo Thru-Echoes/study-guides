@@ -13,8 +13,9 @@ These guides are my own and aren't affiliated with or endorsed by either course.
 | Classes, inheritance, and attributes | Final Practice, Part 2, and Tips and Pitfalls, Part 4 |
 | Linked lists (`Link`) | Final Practice, Part 3, and Tips and Pitfalls, Part 5 |
 | Trees (`Tree`, `t.branches`) | Final Practice, Part 4, and Tips and Pitfalls, Part 6 |
-| Iterators and iterator classes | Final Practice, Part 5, and Tips and Pitfalls, Part 7 |
-| SQL: joins, `GROUP BY`, and `HAVING` | Final Practice, Part 6, and Tips and Pitfalls, Part 8 |
+| Iterators and iterator classes | Final Practice, Part 5, Tips and Pitfalls, Part 7, and the [Iterators and SQL guide](../datac88c/datac88c_uc_berkeley_final_iterators_sql_2026.pdf), Parts 1 and 2, with a [full iterator walkthrough](../datac88c/datac88c_uc_berkeley_final_walkthrough_iterators_2026.md) |
+| `map`, `filter`, and `zip` as lazy iterators | [Iterators and SQL guide](../datac88c/datac88c_uc_berkeley_final_iterators_sql_2026.pdf), Part 1 |
+| SQL: joins, `GROUP BY`, and `HAVING` | Final Practice, Part 6, Tips and Pitfalls, Part 8, and the Iterators and SQL guide, Part 3 |
 
 **Not covered here:** Scheme, interpreters, tail calls, macros, generators, and order of growth. Those are CS 61A topics that Data C88C doesn't teach this term.
 
