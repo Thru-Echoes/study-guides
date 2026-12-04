@@ -31,7 +31,7 @@ study = Table().with_columns('Hours', hours, 'Score', score)
 
 **IMPORTANT:** This is very similar to a question on the Spring 2026 final.
 
-Fill in the blanks to compute the regression line predicting `Score` from `Hours`. You may use `su` (from 1.1), `np.mean`, `np.std`, `h`, and `s`, but no other functions, and you may not refer to `study`.
+Fill in the blanks to compute the regression line predicting `Score` from `Hours`. You may use `su` (which converts an array to standard units), `np.mean`, `np.std`, `h`, and `s`, but no other functions, and you may not refer to `study`.
 
 ``` python
 h = study.column('Hours')
