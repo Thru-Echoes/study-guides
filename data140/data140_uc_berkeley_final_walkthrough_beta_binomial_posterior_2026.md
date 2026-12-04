@@ -10,13 +10,13 @@ UC Berkeley Data 140, Fall 2026. The final is Tuesday, December 15, 8 to 11 AM. 
 
 A new ad's click-through rate $`Q`$ has a beta $`(2, 8)`$ prior. The ad is shown to 30 users, each of whom clicks with chance $`Q`$, independently given $`Q`$. Exactly 9 click.
 
-1)  Given the data, what's the posterior of $`Q`$? Name it and give its parameters.
+**(a)** Given the data, what's the posterior of $`Q`$? Name it and give its parameters.
 
-2)  Find the posterior mean and the MAP estimate of $`Q`$.
+**(b)** Find the posterior mean and the MAP estimate of $`Q`$.
 
-3)  Given the data, find the chance that the 31st user clicks.
+**(c)** Given the data, find the chance that the 31st user clicks.
 
-4)  The prior mean was 0.2. Which way did the data move it, and why?
+**(d)** The prior mean was 0.2. Which way did the data move it, and why?
 
 ## Step-by-step solution
 
@@ -42,7 +42,7 @@ A new ad's click-through rate $`Q`$ has a beta $`(2, 8)`$ prior. The ad is shown
  have 3 times the weight.
 ```
 
-**Step 1. (a), why.** The posterior is proportional to prior times likelihood: $`r^{2-1}(1-r)^{8-1} \times r^9(1-r)^{21} = r^{11-1}(1-r)^{29-1}`$.
+**Step 1. (a), why.** The posterior is proportional to prior times likelihood: $`q^{2-1}(1-q)^{8-1} \times q^9(1-q)^{21} = q^{11-1}(1-q)^{29-1}`$, where $`q`$ is a possible value of $`Q`$.
 
 **Step 2. (a), the rule.** That's beta $`(11, 29)`$: add the clicks to the first parameter and the non-clicks to the second, so beta $`(2 + 9, 8 + 21)`$.
 
