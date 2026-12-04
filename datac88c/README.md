@@ -9,6 +9,8 @@ Free final and midterm review for UC Berkeley Data C88C (C88C), Computational St
 | PDF | What it is |
 |---|---|
 | [Final Practice](datac88c_uc_berkeley_final_practice_2026.pdf) | 16 problems in 6 parts, from Warm-up to Challenge, including a multi-part tree question where later parts call earlier ones. Step-by-step solutions for 4. 19 pages. |
+| [Final: Iterators, map, filter, zip, and SQL](datac88c_uc_berkeley_final_iterators_sql_2026.pdf) | Deeper practice on iterators, the lazy built-ins, and SQL, written the way this term's lab and homework ask about them. Part 1 is "what would Python display," Part 2 is fill-in-the-blank functions that take an iterator, and Part 3 is SQL. Step-by-step solutions for 3, one per part. 17 pages. |
+| [Walkthrough: how iterators work](datac88c_uc_berkeley_final_walkthrough_iterators_2026.md) | Problem 2.3 from the iterators guide worked in full as a readable page: the bookmark picture, why each option is right or wrong, and what the common bug looks like. |
 | [Final Tips and Pitfalls](datac88c_uc_berkeley_final_tips_and_pitfalls_2026.pdf) | The traps recent finals set, each as a short Python or SQL transcript, why it happens, and the rule. Part 1 covers how the exam asks questions, and Parts 2 to 8 go topic by topic. |
 
 ### What the final practice covers
