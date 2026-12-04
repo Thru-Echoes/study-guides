@@ -6,7 +6,7 @@ Free final practice for UC Berkeley Data 100 (Data100), Principles and Technique
 
 | PDF or page | What it is |
 |---|---|
-| [Final Practice](data100_uc_berkeley_final_practice_2026.pdf) | Where the points went on the last six finals, then practice in 10 parts, from Warm-up to Challenge. Part 1 asks each data question in both pandas and SQL. Step-by-step solutions for 5, one of them (7.2, thresholds and the confusion matrix) a full walkthrough. 15 pages. |
+| [Final Practice](data100_uc_berkeley_final_practice_2026.pdf) | Practice in 10 parts, from Warm-up to Challenge. Part 1 asks each data question in both pandas and SQL. Step-by-step solutions for 5, one of them (7.2, thresholds and the confusion matrix) a full walkthrough. 13 pages. |
 | [Walkthrough: thresholds, precision, recall, and the confusion matrix](data100_uc_berkeley_final_walkthrough_precision_recall_threshold_2026.md) | Problem 7.2 worked in full as a readable page: the big idea, a picture, why each option is right or wrong, and what the common bug looks like. |
 | [Final Tips and Pitfalls](data100_uc_berkeley_final_tips_and_pitfalls_2026.pdf) | The traps recent finals set, each with a short example and the rule. Part 1 covers reading the exam, and Parts 2 to 9 go topic by topic. 7 pages. |
 
@@ -33,9 +33,8 @@ Free final practice for UC Berkeley Data 100 (Data100), Principles and Technique
 
 ## How to use these
 
-1. Read Where the points go first, and plan your time around the biggest topics.
-2. Work the practice part by part. If a Practice problem stalls, go back to its Warm-up. There's no calculator on the final, so do the arithmetic by hand.
-3. The night before, read the Tips and Pitfalls guide and its six rules.
+1. Work the practice part by part. If a Practice problem stalls, go back to its Warm-up. There's no calculator on the final, so do the arithmetic by hand.
+2. The night before, read the Tips and Pitfalls guide and its six rules.
 
 ## Want 1:1 help?
 

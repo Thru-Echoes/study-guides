@@ -1,6 +1,6 @@
 # UC Berkeley Data 100 Final Review: Classification Thresholds, Precision, Recall, and the Confusion Matrix, Step by Step
 
-UC Berkeley Data 100, Fall 2026. The final is Wednesday, December 16, 11:30 AM to 2:30 PM, on paper. Where the points went on the last six finals, then practice on every likely question type, from simpler versions to exam-sized ones. Every problem is original.
+UC Berkeley Data 100, Fall 2026. The final is Wednesday, December 16, 11:30 AM to 2:30 PM, on paper. Practice on every likely question type, from simpler versions to exam-sized ones. Every problem is original.
 
 **Bring a classmate.** When a friend you refer books a session with me, you each get 50% off a one-hour session. Limit: 5 discounted hours per person. Offer ends December 18, 2026.
 
