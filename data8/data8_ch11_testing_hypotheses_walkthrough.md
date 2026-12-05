@@ -64,17 +64,17 @@ p_value = ___[B]___
 
 **(f)** Priya uses a 5% cutoff. In her simulation, about 5% of `simulated` is 108 or less. Which can she conclude? Select all that apply.
 
-- A. The data are consistent with the null hypothesis.
-- B. The data are more consistent with the alternative hypothesis.
-- C. There is a 5% chance that the null hypothesis is true.
-- D. If 60% of all residents wanted later quiet hours, a sample count of 106 or fewer would happen less than 5% of the time.
-- E. The sample proves that fewer than 60% of all residents want later quiet hours.
+- A. Fewer than 60% of all residents want later quiet hours. The test shows it for certain.
+- B. The data favor the claim that fewer than 60% of all residents want later quiet hours.
+- C. If 60% of all residents wanted later quiet hours, random samples of 200 would rarely have 106 or fewer `True` answers.
+- D. 53% of all residents want later quiet hours.
+- E. Now that she has seen the p-value, Priya should switch to a 1% cutoff to be safe.
 
 **(g)** True or false: a classmate uses the statistic (number who answered `True` - 120) and says that large, positive values favor the alternative.
 
 ## Step-by-step solution
 
-**Answers:** (a) B (b) C (c) A, C, and D (d) A (e) \[A\] `np.round(sample_proportions(200, model).item(0) * 200)`, \[B\] `np.count_nonzero(simulated <= 106) / 10000`, about 0.026 (f) B and D (g) False
+**Answers:** (a) B (b) C (c) A, C, and D (d) A (e) \[A\] `np.round(sample_proportions(200, model).item(0) * 200)`, \[B\] `np.count_nonzero(simulated <= 106) / 10000`, about 0.026 (f) B and C (g) False
 
 **How you'd know to start:** circle two things in the story: the population (all 6,000 residents) and the direction of the claim ("lower"). Every part depends on one of them.
 
@@ -177,11 +177,11 @@ np.count_nonzero(simulated <= 108) / 10000
 
 | Choice | Verdict |
 |----|----|
-| A. Consistent with the null | Wrong. That's the conclusion when the p-value is **above** the cutoff. |
-| B. More consistent with the alternative | **Correct.** This is how Data 8 says "reject the null." |
-| C. A 5% chance the null is true | Wrong. A p-value is computed **assuming** the null is true. It never gives the chance the null is true. |
-| D. If 60% of all residents said True, 106 or fewer would happen less than 5% of the time | **Correct.** That's exactly what the p-value means. |
-| E. Proves fewer than 60% say True | Wrong. A test gives evidence, never proof. |
+| A. Shows it for certain | Wrong. A test gives evidence, never proof. |
+| B. The data favor "fewer than 60%" | **Correct.** This is how Data 8 says "reject the null." |
+| C. If 60% were true, 106 or fewer would be rare | **Correct.** That's what a small p-value means, said in the story's words. |
+| D. 53% of all residents | Wrong. 53% is the **sample's** share. The test is about all residents, and it doesn't estimate their share. |
+| E. Switch to a 1% cutoff | Wrong. The cutoff is set **before** looking at the p-value. Changing it afterward is p-hacking. |
 
 **Step 7. (g) Check the sign.** Under the alternative, the count is low, so count - 120 is **negative**. Small (very negative) values favor the alternative, not large positive ones. False.
 

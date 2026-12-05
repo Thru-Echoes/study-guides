@@ -8,101 +8,90 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 9: conditionals, it
 
 ## The problem
 
-A club buys a box of 12 wrapped sticker packs: 5 bears, 4 foxes, 2 owls, and 1 otter. The packs look the same from outside, so each unopened pack is equally likely to be opened next. Once a pack is opened, it is not put back. You can leave answers as unsimplified expressions.
+A coffee shop's raffle jar holds 15 folded tickets: 6 say "free drink," 5 say "pastry," 3 say "try again," and 1 says "grand prize." The tickets look the same from outside, so each ticket left in the jar is equally likely to be drawn next. A drawn ticket is not put back. You can leave answers as unsimplified expressions.
 
-**(a)** What is the chance that the first pack opened is a bear or an owl?
+**(a)** What is the chance that the first ticket drawn is a free drink or the grand prize?
 
-**(b)** What is the chance that the first pack is a bear and the second is a fox?
+**(b)** What is the chance that the first ticket is a pastry and the second is a free drink?
 
-**(c)** The club opens 3 packs. What is the chance that at least one of them is an owl? Choose one.
+**(c)** The shop draws 4 tickets. What is the chance that at least one of them says "try again"?
 
-- A. (2/12) \*\* 3
-- B. 1 - (2/12) \*\* 3
-- C. (10/12) \*\* 3
-- D. 1 - (10/12) \*\* 3
-- E. 10/12 \* 9/11 \* 8/10
-- F. 1 - (10/12 \* 9/11 \* 8/10)
+**(d)** Three classmates answered (c):
 
-**(d)** A second club buys 3 packs online instead. Each pack it gets is an owl with chance 2/12, independently of the others. Which choice in (c) is the chance that at least one of its 3 packs is an owl?
+- Ana wrote `1 - (12/15) ** 4`.
+- Ben wrote `4 * 3/15`.
+- Cal wrote `1 - (12/15 * 11/14 * 10/13 * 9/12)`.
 
-**(e)** Back to the box. What is the chance that all 3 packs the club opens are bears?
+Who is right? For each of the others, say what question their expression **does** answer, if any.
+
+**(e)** What is the chance that all 4 tickets drawn say "free drink"?
 
 ## Step-by-step solution
 
-**Answers:** (a) 5/12 + 2/12 (b) 5/12 × 4/11 (c) F, about 0.455 (d) D, about 0.421 (e) 5/12 × 4/11 × 3/10, about 0.045
+**Answers:** (a) 6/15 + 1/15 (b) 5/15 × 6/14 (c) 1 - (12/15 × 11/14 × 10/13 × 9/12), about 0.637 (d) Cal. Ana's is the answer if each ticket were put back, about 0.590. Ben's answers no question: it adds chances of events that can happen together. (e) 6/15 × 5/14 × 4/13 × 3/12, about 0.011
 
-**How you'd know to start:** read each question for its connecting word. "Or" (and the two can't both happen) means add. "And then" means multiply. "At least one" means flip to "none" and subtract from 1. Then ask whether packs are put back, because that decides whether the chances change from one draw to the next.
+**How you'd know to start:** read each question for its connecting word. "Or" (and the two can't both happen) means add. "And then" means multiply. "At least one" means flip to "none" and subtract from 1. Then ask whether tickets are put back, because that decides whether the chances change from one draw to the next.
 
-**The idea behind this problem.** Almost every probability question is built from three moves. **Add** chances when only one of the outcomes can happen. **Multiply** chances when one thing happens and then another, using the chance of the second **given** the first. **Flip** "at least one" into "none," which is one easy product, and subtract from 1. The only other question is whether the draws change the box.
+**The idea behind this problem.** Almost every probability question is built from three moves. **Add** chances when only one of the outcomes can happen. **Multiply** chances when one thing happens and then another, using the chance of the second **given** the first. **Flip** "at least one" into "none," which is one easy product, and subtract from 1. The only other question is whether the draws change the jar.
 
-**Picture it.** Without replacement, the box shrinks after every pack, and both the top and the bottom of the next fraction can change.
+**Picture it.** Without replacement, the jar shrinks after every ticket, and both the top and the bottom of the next fraction can change.
 
 ``` text
- start: 12 packs        after 1 non-owl         after 2 non-owls
- [B B B B B]            [B B B B ]              [B B B   ]
- [F F F F  ]   --->     [F F F F ]     --->     [F F F F ]
- [O O      ]            [O O     ]              [O O     ]
- [T        ]            [T       ]              [T       ]
- not owl: 10/12         not owl: 9/11           not owl: 8/10
+ start: 15 tickets       after 1 other drawn     after 2 others drawn    after 3 others drawn
+ [try] [try] [try]       [try] [try] [try]       [try] [try] [try]       [try] [try] [try]
+ + 12 other tickets      + 11 other tickets      + 10 other tickets      + 9 other tickets
+ not try: 12/15          not try: 11/14          not try: 10/13          not try: 9/12
 ```
 
-**Step 1. (a) "Or," and only one pack.** One pack can't be both a bear and an owl, so add: 5/12 + 2/12 = 7/12.
+**Step 1. (a) "Or," and only one ticket.** One ticket can't be both a free drink and the grand prize, so add: 6/15 + 1/15 = 7/15.
 
-**Step 2. (b) "And then," without putting back.** The first is a bear with chance 5/12. Now 11 packs are left, and 4 are foxes, so the second is a fox with chance 4/11. Multiply. The fox count stays 4 because the first pack was a bear, but the bottom drops to 11.
+**Step 2. (b) "And then," without putting back.** The first is a pastry with chance 5/15. Now 14 tickets are left, and 6 are free drinks, so the second is a free drink with chance 6/14. Multiply. The free-drink count stays 6 because the first ticket was a pastry, but the bottom drops to 14.
 
-**Step 3. (c) "At least one" means flip to "no owls."** Listing every way to get at least one owl (owl first, owl second, two owls, ...) is slow and easy to get wrong. "No owls" is one path: not an owl, then not an owl, then not an owl. Multiply 10/12, 9/11 and 8/10, then subtract from 1.
+**Step 3. (c) "At least one" means flip to "no try again."** Listing every way to get at least one (first ticket, second ticket, two of them, ...) is slow and easy to get wrong. "None" is one path: not "try again" four times in a row. Multiply 12/15, 11/14, 10/13, and 9/12, then subtract from 1.
 
 ``` python
-1 - (10/12 * 9/11 * 8/10)
-# Output: about 0.455
+1 - (12/15 * 11/14 * 10/13 * 9/12)
+# Output: about 0.637
 ```
+
+**Step 4. (d) Check each classmate.**
 
 | Choice for (c) | What it really computes | Verdict |
 |----|----|----|
-| A. (2/12) \*\* 3 | Three owls, with the pack put back each time | Wrong. That's "all owls," and the box has only 2 owls. |
-| B. 1 - (2/12) \*\* 3 | Not all three are owls | Wrong. It's the flip of the wrong event. |
-| C. (10/12) \*\* 3 | No owls, if packs were put back | Wrong. That's "none," and with replacement. |
-| D. 1 - (10/12) \*\* 3 | At least one owl, if packs were put back | Wrong here, but it's the answer to (d). The tempting choice. |
-| E. 10/12 \* 9/11 \* 8/10 | No owls, without putting back | Wrong. It forgot to subtract from 1. |
-| F. 1 - (10/12 \* 9/11 \* 8/10) | At least one owl, without putting back | **Correct** |
+| Ana: 1 - (12/15) \*\* 4 | At least one "try again," if every ticket were put back | Wrong here. It keeps 12/15 for every draw, but the jar shrinks. |
+| Ben: 4 \* 3/15 | Nothing useful | Wrong. Adding the four draws' chances counts draws with two "try again" tickets twice. With 6 draws it would pass 1. |
+| Cal: 1 - (12/15 \* 11/14 \* 10/13 \* 9/12) | At least one "try again," without putting back | **Correct** |
 
-**Step 4. Check (c) by opening the box 10,000 times.** `sample(3, with_replacement=False)` opens 3 packs without putting any back.
+**Step 5. Check (c) by drawing from the jar 10,000 times.** `sample(4, with_replacement=False)` draws 4 tickets without putting any back.
 
 ``` python
-packs = Table().with_column('Animal', np.repeat(make_array('bear', 'fox', 'owl', 'otter'), make_array(5, 4, 2, 1)))
-owl_found = make_array()
+jar = Table().with_column('Ticket', np.repeat(make_array('drink', 'pastry', 'try again', 'grand'), make_array(6, 5, 3, 1)))
+try_found = make_array()
 for i in np.arange(10000):
-    opened = packs.sample(3, with_replacement=False)
-    owl_found = np.append(owl_found, opened.where('Animal', 'owl').num_rows >= 1)
-np.average(owl_found)
-# Output: near 0.455 (within 0.015)
+    drawn = jar.sample(4, with_replacement=False)
+    try_found = np.append(try_found, drawn.where('Ticket', 'try again').num_rows >= 1)
+np.average(try_found)
+# Output: near 0.637 (within 0.015)
 ```
 
-**What the bug looks like:** `packs.sample(3)` without `with_replacement=False` puts every pack back before the next draw. The simulation then quietly answers a different question, and lands on D's 0.421 instead of F's 0.455.
+**What the bug looks like:** `jar.sample(4)` without `with_replacement=False` puts every ticket back before the next draw. The simulation then quietly answers Ana's question and lands near 0.590 instead of 0.637.
 
 ``` python
-owl_found_wrong = make_array()
+try_found_wrong = make_array()
 for i in np.arange(10000):
-    opened = packs.sample(3)
-    owl_found_wrong = np.append(owl_found_wrong, opened.where('Animal', 'owl').num_rows >= 1)
-np.average(owl_found_wrong)
-# Output: near 0.421 (within 0.015)
+    drawn = jar.sample(4)
+    try_found_wrong = np.append(try_found_wrong, drawn.where('Ticket', 'try again').num_rows >= 1)
+np.average(try_found_wrong)
+# Output: near 0.590 (within 0.015)
 ```
 
-**Step 5. (d) Independent packs.** Now each pack is "not an owl" with chance 10/12 every time, so the chance of no owls is (10/12) \*\* 3, and the answer is D. The box never shrinks, so every fraction is the same.
+**Why is Ana's answer smaller?** In the jar, every other ticket drawn makes the "try again" tickets a bigger share of what's left (3/15, then 3/14, then 3/13). With replacement the chance stays 3/15, so finding one is a little less likely.
+
+**Step 6. (e) Four free drinks in a row.** 6/15, then 5/14, then 4/13, then 3/12. Multiply.
 
 ``` python
-1 - (10/12) ** 3
-# Output: about 0.421
-```
-
-**Why is (d) smaller than (c)?** In the box, every non-owl you open makes the owls a bigger share of what's left (2/12, then 2/11, then 2/10). Online, the owl chance stays 2/12. So the box gives a slightly higher chance of finding an owl.
-
-**Step 6. (e) Three bears in a row.** 5/12, then 4/11, then 3/10. Multiply.
-
-``` python
-5/12 * 4/11 * 3/10
-# Output: about 0.045
+6/15 * 5/14 * 4/13 * 3/12
+# Output: about 0.011
 ```
 
 **Your routine for any "chance of" question:**

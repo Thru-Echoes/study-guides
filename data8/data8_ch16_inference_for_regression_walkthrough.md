@@ -8,17 +8,7 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 16: the regression 
 
 ## The data
 
-A cafe records the high temperature and the number of iced drinks it sold on each of 40 days. It builds the made-up table `shop`.
-
-``` python
-spot = (np.arange(40) * 0.6180339887 + 0.3) % 1
-temp = np.round(55 + 40 * spot)
-drinks = np.round(2.5 * temp - 60 + 18 * np.sin(np.arange(40) * 1.7))
-shop = Table().with_columns('Temp', temp, 'Drinks', drinks)
-
-def su(arr):
-    return (arr - np.mean(arr)) / np.std(arr)
-```
+A cafe records the high temperature and the number of iced drinks it sold on each of 40 days.
 
 `shop` has one row per day, with columns `Temp` (float) and `Drinks` (float).
 
@@ -29,6 +19,13 @@ def su(arr):
 | 76   | 125    |
 
 *... (37 rows omitted)*
+
+The function `su` converts an array to standard units:
+
+``` python
+def su(arr):
+    return (arr - np.mean(arr)) / np.std(arr)
+```
 
 ## The problem
 

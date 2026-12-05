@@ -8,16 +8,7 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 17: nearest neighbo
 
 ## The data
 
-A café records the sugar (grams) and caffeine (milligrams) of 40 drinks, and whether each is a Coffee or a Tea. It builds the made-up table `drinks`.
-
-``` python
-i = np.arange(40)
-kind = np.where((i * 0.6180339887 + 0.1) % 1 < 0.5, 'Coffee', 'Tea')
-mix = (i * 0.41421356 + 0.3) % 1
-caffeine = np.round(np.where(kind == 'Coffee', 55 + 140 * mix, 10 + 80 * mix))
-sugar = np.round(40 * ((i * 0.7320508 + 0.5) % 1))
-drinks = Table().with_columns('Sugar', sugar, 'Caffeine', caffeine, 'Kind', kind)
-```
+A café records the sugar (grams) and caffeine (milligrams) of 40 drinks, and whether each is a Coffee or a Tea.
 
 | Sugar | Caffeine | Kind   |
 |-------|----------|--------|
@@ -40,17 +31,18 @@ test = drinks_su.take(np.arange(30, 40))
 
 ## The problem
 
-**IMPORTANT:** This is very similar to a question on the Spring 2025 final.
+**IMPORTANT:** This tests the same idea as a question on the Spring 2025 final.
 
-Fill in the blanks so `classify` returns the majority `Kind` among the k nearest training drinks.
+`classify` should return the majority `Kind` among the k nearest training drinks. With only two kinds, it counts the Coffee votes and checks whether they're a majority. Fill in the blanks.
 
 ``` python
 def classify(new_row, k):
     d = distance(train.column('Sugar'), train.column('Caffeine'), new_row)
-    with_dist = train.with_column('Distance', d)
-    nearest = with_dist.___[A]___(___[B]___).___[C]___(___[D]___)
-    votes = nearest.___[E]___(___[F]___).sort(___[G]___)
-    return votes.column('Kind').item(0)
+    nearest = train.with_column('Distance', d).___[A]___
+    coffee_votes = ___[B]___
+    if ___[C]___:
+        return 'Coffee'
+    return 'Tea'
 ```
 
 - **i.** Fill in blank \[A\].
@@ -59,34 +51,27 @@ def classify(new_row, k):
 
 - **iii.** Fill in blank \[C\].
 
-- **iv.** Fill in blank \[D\].
-
-- **v.** Fill in blank \[E\].
-
-- **vi.** Fill in blank \[F\].
-
-- **vii.** Fill in blank \[G\].
+**iv.** Someone calls `classify` with k = 4, and the four nearest drinks split 2 Coffee to 2 Tea. What does `classify` return?
 
 ## Step-by-step solution
 
-**Answers:** \[A\] `sort` \[B\] `'Distance'` \[C\] `take` \[D\] `np.arange(k)` \[E\] `group` \[F\] `'Kind'` \[G\] `'count', descending=True`. For the first test drink with k = 5, `classify` returns `'Coffee'`.
+**Answers:** \[A\] `sort('Distance').take(np.arange(k))` \[B\] `np.count_nonzero(nearest.column('Kind') == 'Coffee')` \[C\] `coffee_votes > k / 2`. For the first test drink with k = 5, `classify` returns `'Coffee'`. iv: `'Tea'`.
 
-**How you'd know to start:** say the algorithm in words, then match each word to a method: **sort** by distance, **take** the top k, **group** to count votes, **sort** so the winner is first.
+**How you'd know to start:** say the algorithm in words, then match each word to a line: **sort** by distance and **keep** the top k, **count** the Coffee votes, **compare** the count with half of k.
 
 **The big idea of Chapter 17.** A nearest-neighbor classifier has no formula. To label a new drink, it finds the k training drinks most like it (closest in standard units) and lets them vote. Everything in the code is bookkeeping for those two words, **nearest** and **vote**. The features are in standard units so that sugar (grams) and caffeine (milligrams) count equally in the distance.
 
-**Picture it.** One new drink, the table after each step, for k = 5.
+**Picture it.** One new drink, step by step, for k = 5.
 
 ``` text
- with_dist (30 rows)          after .sort('Distance')     after .take(np.arange(5))
- Kind    Distance             Kind    Distance            the 5 nearest:
- Coffee  1.92                 Coffee  0.21  <- closest    Coffee, Tea, Tea, Coffee, Coffee
- Tea     0.35                 Tea     0.35                      |
- Tea     2.40                 Tea     0.48                      | .group('Kind')
- ...                          ...                               v
-                                                         Kind    count
-                                                         Coffee  3     <- .sort('count', descending=True)
-                                                         Tea     2        puts the winner in row 0
+ with Distance (30 rows)     after .sort('Distance')      after .take(np.arange(5))
+ Kind    Distance            Kind    Distance             the 5 nearest:
+ Coffee  1.92                Coffee  0.21  <- closest     Coffee, Tea, Tea, Coffee, Coffee
+ Tea     0.35                Tea     0.35                        |
+ Tea     2.40                Tea     0.48                        | == 'Coffee', then count
+ ...                         ...                                 v
+                                                          coffee_votes = 3
+                                                          3 > 5 / 2, so 'Coffee'
 ```
 
 (The distances are made up for the picture. The five labels are the real five nearest to `test.row(0)`.)
@@ -100,69 +85,62 @@ def distance(p1, p2, new_row):
     return np.sqrt((p1 - v1) ** 2 + (p2 - v2) ** 2)
 ```
 
-**Step 1. \[A\] and \[B\]: sort by distance.** Ascending is the default, so the closest rows come first.
+**Step 1. \[A\]: the k nearest.** Sort so the closest rows come first (ascending is the default), **then** keep the first k.
 
-| Choice for \[A\] and \[B\] | Verdict |
+| Choice for \[A\] | Verdict |
 |----|----|
-| `sort('Distance')` | Correct. Closest first. |
-| `sort('Distance', descending=True)` | Wrong. Farthest first, so the vote is among the k **least** similar drinks. |
-| `sort('Kind')` | Wrong. Alphabetical by label, which has nothing to do with closeness. |
+| `sort('Distance').take(np.arange(k))` | Correct. The k closest rows. |
+| `sort('Distance', descending=True).take(np.arange(k))` | Wrong. The k **farthest** drinks, the least similar ones. |
+| `take(np.arange(k)).sort('Distance')` | Wrong. It keeps the first k rows of `train`, then sorts them. Order matters. |
+| `sort('Distance').take(k)` | Wrong. That's the single row at index k, the (k+1)th closest. |
 
-**Step 2. \[C\] and \[D\]: keep the top k.** `take(np.arange(k))` keeps rows 0, 1, ..., k - 1.
+**Step 2. \[B\]: count the Coffee votes.** `==` gives an array of True and False, one per neighbor, and `np.count_nonzero` counts the Trues.
 
-| Choice for \[C\] and \[D\] | Verdict |
+| Choice for \[B\] | Verdict |
 |----|----|
-| `take(np.arange(k))` | Correct. k rows. |
-| `take(k)` | Wrong. That's the single row at index k, the (k+1)th closest. |
-| `take(np.arange(1, k))` | Wrong. It skips the closest drink and keeps only k - 1. |
-| `where('Distance', are.below(k))` | Wrong. It keeps drinks closer than k units, which could be any number of them. |
+| `np.count_nonzero(nearest.column('Kind') == 'Coffee')` | Correct. A number from 0 to k. |
+| `nearest.column('Kind') == 'Coffee'` | Wrong. That's k True/False values, not a count, and `if` can't decide whether an array is true. |
+| `nearest.where('Kind', 'Coffee')` | Wrong. That's a table of the Coffee neighbors. Add `.num_rows` and it works. |
 
-**Step 3. \[E\] and \[F\]: count the votes.** `group('Kind')` makes one row per kind with a `count` column.
+**Step 3. \[C\]: a majority.** More than half of k votes wins.
 
-**Step 4. \[G\]: the winner first.** Sort by `count`, biggest first, so `item(0)` is the majority.
-
-| Choice for \[G\] | Verdict |
+| Choice for \[C\] | Verdict |
 |----|----|
-| `'count', descending=True` | Correct. The majority is in row 0. |
-| `'count'` | Wrong. Ascending puts the **smallest** count first, so it returns the losing kind. |
-| `'Kind', descending=True` | Wrong. Reverse alphabetical: it always says Tea when both kinds get votes. |
+| `coffee_votes > k / 2` | Correct. |
+| `coffee_votes > k` | Wrong. The count can never pass k, so it always says Tea. |
+| `coffee_votes >= 1` | Wrong. One Coffee vote is enough, even if it loses 1 to 4. |
 
 ``` python
 def classify(new_row, k):
     d = distance(train.column('Sugar'), train.column('Caffeine'), new_row)
-    with_dist = train.with_column('Distance', d)
-    nearest = with_dist.sort('Distance').take(np.arange(k))
-    votes = nearest.group('Kind').sort('count', descending=True)
-    return votes.column('Kind').item(0)
+    nearest = train.with_column('Distance', d).sort('Distance').take(np.arange(k))
+    coffee_votes = np.count_nonzero(nearest.column('Kind') == 'Coffee')
+    if coffee_votes > k / 2:
+        return 'Coffee'
+    return 'Tea'
 
 classify(test.row(0), 5)
 # Output: 'Coffee'
 ```
 
-**What the bug looks like:** the `sort('count')` bug hides. When all 5 neighbors agree, there's only one row after `group`, so the wrong sort still gives the right answer. It only shows up on close votes, where it picks the loser.
+**Step 4. iv: an even k.** 2 \> 4 / 2 is False, so a 2 to 2 tie falls through to `return 'Tea'`. The code quietly breaks every tie in Tea's favor. With two kinds, an odd k can't tie, which is why k is usually odd.
+
+**What the bug looks like:** the \[B\] bug with no count crashes the moment `if` sees an array.
 
 ``` python
-def classify_ascending(new_row, k):
-    d = distance(train.column('Sugar'), train.column('Caffeine'), new_row)
-    nearest = train.with_column('Distance', d).sort('Distance').take(np.arange(k))
-    return nearest.group('Kind').sort('count').column('Kind').item(0)
-
-classify_ascending(test.row(0), 5)
-# Output: 'Tea'
-classify_ascending(test.row(3), 5) == classify(test.row(3), 5)
-# Output: True
+if make_array(True, False, True) :
+    print('Coffee')
+# Error: ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
 ```
 
-The first test drink's vote is 3 to 2, so the bug flips it. The fourth test drink's five neighbors are all Coffee, so the bug can't be seen there. Always test a classifier on a close vote.
-
-**Why k should be odd here:** with two kinds, an odd k can't tie. With k = 4, a 2 to 2 vote would be settled by whichever row `sort` happens to put first.
+The `take(np.arange(k)).sort('Distance')` bug doesn't crash. It just votes with the wrong drinks, so check a classifier against one new row you can work out by hand.
 
 **Your routine for any k-nearest-neighbor code:**
 
 1.  Distance from the new row to **every** training row, in standard units, with no label in it.
-2.  Sort ascending by distance, then `take(np.arange(k))`.
-3.  `group` the label, then sort `'count'` with `descending=True`, then `item(0)`.
-4.  Sanity check on a close vote, not a unanimous one.
+2.  Sort ascending by distance, **then** `take(np.arange(k))`.
+3.  Count the votes for one class, and compare with k / 2. With more than two classes, `group` the label and sort by `count` instead.
+4.  Sanity check: an odd k, and one new row you can check by hand.
 
 **How to spot it:** a training table with a label column, a new row to label, and "the k nearest" or "majority."
 
