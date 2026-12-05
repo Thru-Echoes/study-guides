@@ -141,11 +141,11 @@ upper
 
 **What the bug looks like:** each common mistake leaves a mark you can see.
 
-- \[C\] without `np.append`: `medians` is a single number, and `percentile` fails.
+- \[C\] without `np.append`: each pass replaces `medians` with one new median, so after the loop it's a single number, and `percentile` fails.
 
 ``` python
-percentile(5, 8.0)
-# Error: TypeError: object of type 'float' has no len()
+percentile(5, one_resampled_median())
+# Error: TypeError: object of type 'numpy.float64' has no len()
 ```
 
 - `with_replacement=False` in \[A\]: every resample has the sample's median, so the interval collapses to one number, from 8.0 to 8.0.
@@ -171,7 +171,7 @@ np.median(rides.column('Minutes'))
 2.  Compute the statistic on the **resample**.
 3.  Save it with `stats = np.append(stats, ...)`, inside a loop that runs once per resample.
 4.  Percentiles: 50 - level / 2 and 50 + level / 2.
-5.  Sanity check: an interval of zero width means no replacement, and an error from `percentile` means nothing was saved.
+5.  Sanity check: an interval of zero width means no replacement, and an error from `percentile` means the loop kept one number instead of building an array.
 
 **How to spot it:** one random sample, a population number you can't compute (a median, a mean, a proportion), and "confidence interval."
 

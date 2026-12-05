@@ -128,7 +128,7 @@ classify(test.row(0), 5)
 **What the bug looks like:** the \[B\] bug with no count crashes the moment `if` sees an array.
 
 ``` python
-if make_array(True, False, True) :
+if make_array(True, False, True):
     print('Coffee')
 # Error: ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
 ```
