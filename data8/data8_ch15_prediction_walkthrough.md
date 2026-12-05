@@ -8,14 +8,7 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 15: correlation, th
 
 ## The data
 
-A tutor records how many hours each of 60 students studied for an exam and their score. It builds the made-up table `study`.
-
-``` python
-spot = (np.arange(60) * 0.6180339887 + 0.2) % 1
-hours = np.round(1 + 9 * spot, 1)
-score = np.round(45 + 4 * hours + 6 * np.sin(np.arange(60) * 2.3), 1)
-study = Table().with_columns('Hours', hours, 'Score', score)
-```
+A tutor records how many hours each of 60 students studied for an exam and their score.
 
 `study` has one row per student, with columns `Hours` (float) and `Score` (float).
 
@@ -29,16 +22,20 @@ study = Table().with_columns('Hours', hours, 'Score', score)
 
 ## The problem
 
-**IMPORTANT:** This is very similar to a question on the Spring 2026 final.
+**IMPORTANT:** This tests the same idea as a question on the Spring 2026 final.
 
-Fill in the blanks to compute the regression line predicting `Score` from `Hours`. You may use `su` (which converts an array to standard units), `np.mean`, `np.std`, `h`, and `s`, but no other functions, and you may not refer to `study`.
+`get_line` takes two arrays, `x` and `y`, and returns an array with the slope and the intercept of the regression line predicting `y` from `x`. `su` converts an array to standard units. Fill in the blanks.
 
 ``` python
-h = study.column('Hours')
-s = study.column('Score')
-r = ___[A]___
-slope = r * ___[B]___
-intercept = ___[C]___
+def get_line(x, y):
+    r = ___[A]___
+    slope = ___[B]___
+    intercept = ___[C]___
+    return make_array(slope, intercept)
+
+line = get_line(study.column('Hours'), study.column('Score'))
+slope = line.item(0)
+intercept = line.item(1)
 ```
 
 - **i.** Fill in blank \[A\].
@@ -47,11 +44,13 @@ intercept = ___[C]___
 
 - **iii.** Fill in blank \[C\].
 
+**iv.** What does `get_line(study.column('Score'), study.column('Hours'))` return?
+
 ## Step-by-step solution
 
-**Answers:** \[A\] `np.mean(su(h) * su(s))` \[B\] `np.std(s) / np.std(h)` \[C\] `np.mean(s) - slope * np.mean(h)`. Here r is about 0.92, the slope about 3.93 points per hour, and the intercept about 45.39 points.
+**Answers:** \[A\] `np.mean(su(x) * su(y))` \[B\] `r * np.std(y) / np.std(x)` \[C\] `np.mean(y) - slope * np.mean(x)`. For `study`, r is about 0.92, the slope about 3.93 points per hour, and the intercept about 45.39 points. iv: the slope and intercept of the line predicting **Hours** from Score, a different line.
 
-**How you'd know to start:** the list of allowed tools is the hint. `su` is there for r, and `np.std` is there for the slope.
+**How you'd know to start:** inside the function, `y` is always the thing being predicted and `x` the thing you predict from. Write every formula in terms of `x` and `y`, never `Hours` or `Score`.
 
 **The big idea of the regression line.** In standard units, the regression line is as simple as a line can be: predicted y = r × x. Everything else is translation. The slope turns "r SDs of y per SD of x" back into the original units, and the intercept slides the line so it passes through the point of averages. If you remember those two sentences, you can rebuild the slope and intercept formulas.
 
@@ -80,49 +79,65 @@ def su(arr):
 
 | Choice for \[A\] | Verdict |
 |----|----|
-| `np.mean(su(h) * su(s))` | Correct |
-| `np.mean(h * s)` | Wrong. Without standard units, the answer depends on the units (hours, points) and isn't between -1 and 1. |
-| `np.mean(su(h)) * np.mean(su(s))` | Wrong. Each average of standard units is 0, so this is always 0. Multiply first, then average. |
-| `np.sum(su(h) * su(s))` | Wrong. That's 60 times r. |
+| `np.mean(su(x) * su(y))` | Correct |
+| `np.mean(x * y)` | Wrong. Without standard units, the answer depends on the units (hours, points) and isn't between -1 and 1. |
+| `np.mean(su(x)) * np.mean(su(y))` | Wrong. Each average of standard units is 0, so this is always 0. Multiply first, then average. |
+| `np.sum(su(x) * su(y))` | Wrong. That's 60 times r. |
 
-**Step 2. Blank \[B\]: the slope.** In standard units, 1 SD of Hours predicts r SDs of Score. Converting to original units: r × SD of Score points per SD of Hours hours, so r × SD(y) / SD(x). Here y is `Score`, the thing being predicted.
+**Step 2. Blank \[B\]: the slope.** In standard units, 1 SD of Hours predicts r SDs of Score. Converting to original units: r × SD of Score points per SD of Hours hours, so r × SD(y) / SD(x). For `study`, y is `Score`, the thing being predicted.
 
 | Choice for \[B\] | What it gives | Verdict |
 |----|----|----|
-| `np.std(s) / np.std(h)` | slope about 3.93 points per hour | Correct |
-| `np.std(h) / np.std(s)` | slope about 0.22 | Wrong. Upside down: hours per point, the wrong units. |
-| `np.mean(s) / np.mean(h)` | slope about 12.2 | Wrong. Averages decide where the line sits, not how steep it is. |
-| nothing (slope = r) | slope about 0.92 | Wrong outside standard units. That's only the slope after converting both to standard units. |
+| `r * np.std(y) / np.std(x)` | slope about 3.93 points per hour | Correct |
+| `r * np.std(x) / np.std(y)` | slope about 0.22 | Wrong. Upside down: hours per point, the wrong units. |
+| `r * np.mean(y) / np.mean(x)` | slope about 11.3 | Wrong. Averages decide where the line sits, not how steep it is. |
+| `r` | slope about 0.92 | Wrong outside standard units. That's only the slope after converting both to standard units. |
 
-**Unit check:** the slope must be in points per hour. `np.std(s)` is in points and `np.std(h)` is in hours, so only s over h gives points per hour.
+**Unit check:** for `study` the slope must be in points per hour. `np.std(y)` is in points and `np.std(x)` is in hours, so only y over x gives points per hour.
 
 **Step 3. Blank \[C\]: the intercept.** The regression line always passes through the point of averages, (mean of x, mean of y). Plug that point into y = slope × x + intercept and solve for the intercept.
 
 | Choice for \[C\] | Verdict |
 |----|----|
-| `np.mean(s) - slope * np.mean(h)` | Correct. About 45.39. |
-| `np.mean(s) + slope * np.mean(h)` | Wrong sign. About 88.5, so the line misses the point of averages. |
-| `np.mean(s) - slope * np.mean(s)` | Wrong. It mixes Score into the x spot, giving about -196. |
-| `np.mean(h) - slope * np.mean(s)` | Wrong. That has the roles of x and y swapped. |
+| `np.mean(y) - slope * np.mean(x)` | Correct. About 45.39. |
+| `np.mean(y) + slope * np.mean(x)` | Wrong sign. About 88.5, so the line misses the point of averages. |
+| `np.mean(y) - slope * np.mean(y)` | Wrong. It puts y's mean in the x spot, giving about -196. |
+| `np.mean(x) - slope * np.mean(y)` | Wrong. That has the roles of x and y swapped. |
 
 ``` python
-h = study.column('Hours')
-s = study.column('Score')
-r = np.mean(su(h) * su(s))
-slope = r * np.std(s) / np.std(h)
-intercept = np.mean(s) - slope * np.mean(h)
-r
+def get_line(x, y):
+    r = np.mean(su(x) * su(y))
+    slope = r * np.std(y) / np.std(x)
+    intercept = np.mean(y) - slope * np.mean(x)
+    return make_array(slope, intercept)
+
+x = study.column('Hours')
+y = study.column('Score')
+np.mean(su(x) * su(y))
 # Output: about 0.92
+line = get_line(x, y)
+slope = line.item(0)
+intercept = line.item(1)
 slope
 # Output: about 3.93
 intercept
 # Output: about 45.39
 ```
 
+**Step 4. iv: swap the arguments, get a different line.** Now `x` is Score and `y` is Hours, so the function builds the line predicting Hours from Score. r is the same, but the slope becomes r × SD(Hours) / SD(Score), which is **not** 1 / 3.93.
+
+``` python
+other = get_line(study.column('Score'), study.column('Hours'))
+round(other.item(0), 3)
+# Output: 0.217
+round(1 / slope, 3)
+# Output: 0.254
+```
+
 **What the bug looks like:** the fastest check is that the line passes through the point of averages. Plug in the mean of `Hours`. If you don't get the mean of `Score` back, \[C\] (or \[B\]) is wrong.
 
 ``` python
-round(slope * np.mean(h) + intercept, 2) == round(np.mean(s), 2)
+round(slope * np.mean(x) + intercept, 2) == round(np.mean(y), 2)
 # Output: True
 ```
 
@@ -138,7 +153,7 @@ A second check: r is always between -1 and 1. A value in the hundreds means \[A\
 4.  intercept = mean(y) - slope × mean(x).
 5.  Sanity check: r is between -1 and 1, and the line passes through (mean of x, mean of y).
 
-**How to spot it:** two numerical columns, "predict" one from the other, and a list of allowed tools that includes standard units or SDs.
+**How to spot it:** two numerical columns, "predict" one from the other, and code with r, slope, and intercept to fill in.
 
 ## More practice
 

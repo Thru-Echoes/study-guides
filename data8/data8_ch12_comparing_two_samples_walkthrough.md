@@ -10,14 +10,6 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 12: A/B testing, th
 
 The table `sleep` has hours of sleep for 12 people who used a phone in bed and 10 who didn't. The alternative is that **people who use a phone in bed sleep less**.
 
-``` python
-phone_hours = make_array(6.1, 6.8, 5.9, 7.0, 6.4, 5.5, 6.9, 6.2, 7.3, 5.8, 6.6, 6.0)
-no_phone_hours = make_array(7.2, 6.9, 7.3, 6.5, 7.1, 6.4, 6.3, 7.4, 6.7, 6.2)
-sleep = Table().with_columns(
-    'Group', np.append(np.repeat('Phone', 12), np.repeat('No phone', 10)),
-    'Hours', np.append(phone_hours, no_phone_hours))
-```
-
 `sleep` has one row per person:
 
 - `Group` (string): `'Phone'` or `'No phone'`.

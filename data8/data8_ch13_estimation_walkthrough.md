@@ -8,12 +8,7 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 13: percentiles, th
 
 ## The data
 
-A scooter company takes a random sample of 120 rides in Berkeley and records how long each lasted. You don't need to follow it. It just builds the made-up sample, `rides`.
-
-``` python
-spot = (np.arange(120) * 0.6180339887 + 0.31) % 1
-rides = Table().with_column('Minutes', np.round(2 + 28 * spot ** 2.2, 1))
-```
+A scooter company takes a random sample of 120 rides in Berkeley and records how long each lasted.
 
 `rides` has one row per ride and one column, `Minutes` (float). Most rides are short and a few are long, so the median is a better summary than the average:
 
@@ -27,20 +22,22 @@ rides = Table().with_column('Minutes', np.round(2 + 28 * spot ** 2.2, 1))
 
 ## The problem
 
-Fill in the blanks so `bootstrap_medians` returns 2,000 bootstrapped medians of `rides`. Then fill in the last two lines to make an **80%** confidence interval for the median ride time of all rides.
+Fill in the blanks so `bootstrap_medians` returns 2,000 bootstrapped medians of `rides`. Then fill in the last two lines to make a **90%** confidence interval for the median ride time of all rides.
 
 ``` python
+def one_resampled_median():
+    resample = rides.___[A]___
+    return ___[B]___
+
 def bootstrap_medians():
-    stats = ___[A]___
-    for i in np.arange(___[B]___):
-        new_sample = rides.sample(k=___[C]___, with_replacement=___[D]___)
-        new_median = percentile(___[E]___, new_sample.column('Minutes'))
-        ___[F]___
-    return stats
+    medians = make_array()
+    for i in np.arange(2000):
+        medians = ___[C]___
+    return medians
 
 medians = bootstrap_medians()
-lower = percentile(___[G]___, medians)
-upper = percentile(___[H]___, medians)
+lower = percentile(___[D]___, medians)
+upper = percentile(___[E]___, medians)
 ```
 
 - **i.** Fill in blank \[A\].
@@ -53,19 +50,13 @@ upper = percentile(___[H]___, medians)
 
 - **v.** Fill in blank \[E\].
 
-- **vi.** Fill in blank \[F\].
-
-- **vii.** Fill in blank \[G\].
-
-- **viii.** Fill in blank \[H\].
-
 ## Step-by-step solution
 
-**Answers:** \[A\] `make_array()` \[B\] `2000` \[C\] `120` \[D\] `True` \[E\] `50` \[F\] `stats = np.append(stats, new_median)` \[G\] `10` \[H\] `90`. The 80% interval comes out about 6.5 to 9.5 minutes.
+**Answers:** \[A\] `sample()` \[B\] `percentile(50, resample.column('Minutes'))` \[C\] `np.append(medians, one_resampled_median())` \[D\] `5` \[E\] `95`. The 90% interval comes out about 6.2 to 10.4 minutes.
 
-**How you'd know to start:** every bootstrap has the same four moves: start an empty array, resample, compute the statistic on the **resample**, save it. Then take percentiles.
+**How you'd know to start:** every bootstrap has the same moves: resample, compute the statistic on the **resample**, save it, repeat. Then take percentiles. Find the line for each move.
 
-**The big idea of Chapter 13.** You want to know how much the median would change if you took a new sample of rides, but you only have one sample and can't go back to the population. So you let the sample **stand in for the population**. Drawing from it with replacement, the same number of times, makes new samples that look like ones you might have gotten. The spread of their medians shows how far off one sample's median tends to be, and the middle 80% of them is the interval.
+**The big idea of Chapter 13.** You want to know how much the median would change if you took a new sample of rides, but you only have one sample and can't go back to the population. So you let the sample **stand in for the population**. Drawing from it with replacement, the same number of times, makes new samples that look like ones you might have gotten. The spread of their medians shows how far off one sample's median tends to be, and the middle 90% of them is the interval.
 
 **Picture it.** The real world on the left can't be repeated. The bootstrap world on the right can.
 
@@ -80,31 +71,35 @@ upper = percentile(___[H]___, medians)
                                       another,    median 8.0  ... x2,000
                                              |
                                              v
-                                   middle 80% of the medians = the interval
+                                   middle 90% of the medians = the interval
 ```
 
-**Step 1. \[A\] and \[F\]: start empty, then save every median.** Start with `make_array()`. Save each new median by **reassigning** `stats`. `np.append` makes a new array and leaves `stats` alone.
+**Step 1. \[A\]: the resample.** The same size as the sample, drawn with replacement. `sample()` with nothing inside does exactly that: as many rows as the table has, with replacement by default.
 
-| Choice for \[F\] | Verdict |
+| Choice for \[A\] | Verdict |
 |----|----|
-| `stats = np.append(stats, new_median)` | Correct. Builds the array one median at a time. |
-| `np.append(stats, new_median)` | Wrong. It runs without an error, but the result is thrown away, so `stats` stays empty. |
-| `stats = new_median` | Wrong. It keeps only the last median. |
+| `sample()` | Correct. 120 rows, with replacement. `sample(120)` is the same thing. |
+| `sample(120, with_replacement=False)` | Wrong. It draws all 120 rides exactly once, so every "resample" is the original sample reshuffled, with the same median every time. |
+| `sample(2000)` | Wrong. 2,000 is the number of **resamples**, not their size. Bigger resamples make the medians vary too little, so the interval comes out too narrow. |
+| `sample(12)` | Wrong. Smaller resamples make the medians vary too much, so the interval comes out too wide. |
 
-**Step 2. \[B\]: how many resamples.** 2,000, the number the question asks for. More resamples make the histogram smoother, but they don't make the interval narrower.
+**Step 2. \[B\]: the statistic, on the resample.** The median is the 50th percentile. It must use `resample`, not `rides`.
 
-**Step 3. \[C\] and \[D\]: the resample.** The same size as the sample, drawn with replacement.
-
-| Choice for \[C\] and \[D\] | Verdict |
+| Choice for \[B\] | Verdict |
 |----|----|
-| `k=120, with_replacement=True` | Correct. Same size as the sample, so the medians vary as much as real samples of 120 would. |
-| `k=120, with_replacement=False` | Wrong. It draws all 120 rides exactly once, so every "resample" is the original sample reshuffled, with the same median every time. |
-| `k=2000, with_replacement=True` | Wrong. 2,000 is the number of **resamples**, not their size. Bigger resamples make the medians vary too little, so the interval comes out too narrow. |
-| `k=12, with_replacement=True` | Wrong. Smaller resamples make the medians vary too much, so the interval comes out too wide. |
+| `percentile(50, resample.column('Minutes'))` | Correct |
+| `percentile(50, rides.column('Minutes'))` | Wrong. It's the sample's median, 8.0, every time. |
+| `resample.column('Minutes')` | Wrong. That's 120 numbers, not one median. |
 
-**Step 4. \[E\]: the statistic.** The median is the 50th percentile, so `percentile(50, ...)`. It must be computed on `new_sample`, the resample, not on `rides`.
+**Step 3. \[C\]: save every median.** Call the function once per pass and save the result by **reassigning** `medians`.
 
-**Step 5. \[G\] and \[H\]: which percentiles.** An 80% interval keeps the middle 80% and leaves 20% out, so 10% in each tail.
+| Choice for \[C\] | Verdict |
+|----|----|
+| `np.append(medians, one_resampled_median())` | Correct. Builds the array one median at a time. |
+| `one_resampled_median()` | Wrong. `medians` holds only the last median. |
+| `np.append(medians, one_resampled_median)` | Wrong. Without `()` the function is never called. |
+
+**Step 4. \[D\] and \[E\]: which percentiles.** A 90% interval keeps the middle 90% and leaves 10% out, so 5% in each tail.
 
 ``` text
  2,000 bootstrapped medians
@@ -113,48 +108,50 @@ upper = percentile(___[H]___, medians)
     ######################
  ///########################///
  ---+--------------------+-----
-   10th                 90th
-  10% out             10% out    middle 80% = the interval
+    5th                 95th
+  5% out              5% out     middle 90% = the interval
 ```
 
-| Choice for \[G\] and \[H\] | Verdict                                   |
+| Choice for \[D\] and \[E\] | Verdict                                   |
 |----------------------------|-------------------------------------------|
-| 10 and 90                  | Correct. 10% left out on each side.       |
-| 20 and 80                  | Wrong. That keeps only the middle 60%.    |
-| 0 and 80                   | Wrong. It puts the whole 20% in one tail. |
-| 5 and 95                   | Wrong. That's a 90% interval.             |
+| 5 and 95                   | Correct. 5% left out on each side.        |
+| 10 and 90                  | Wrong. That's an 80% interval.            |
+| 0 and 90                   | Wrong. It puts the whole 10% in one tail. |
+| 2.5 and 97.5               | Wrong. That's a 95% interval.             |
 
 ``` python
+def one_resampled_median():
+    resample = rides.sample()
+    return percentile(50, resample.column('Minutes'))
+
 def bootstrap_medians():
-    stats = make_array()
+    medians = make_array()
     for i in np.arange(2000):
-        new_sample = rides.sample(k=120, with_replacement=True)
-        new_median = percentile(50, new_sample.column('Minutes'))
-        stats = np.append(stats, new_median)
-    return stats
+        medians = np.append(medians, one_resampled_median())
+    return medians
 
 medians = bootstrap_medians()
-lower = percentile(10, medians)
-upper = percentile(90, medians)
+lower = percentile(5, medians)
+upper = percentile(95, medians)
 lower
-# Output: near 6.5 (within 0.4)
+# Output: near 6.2 (within 0.4)
 upper
-# Output: near 9.5 (within 0.4)
+# Output: near 10.4 (within 0.5)
 ```
 
 **What the bug looks like:** each common mistake leaves a mark you can see.
 
-- Forgot to reassign in \[F\]: `stats` stays empty, and `percentile` fails.
+- \[C\] without `np.append`: `medians` is a single number, and `percentile` fails.
 
 ``` python
-percentile(10, make_array())
-# Error: IndexError: list index out of range
+percentile(5, 8.0)
+# Error: TypeError: object of type 'float' has no len()
 ```
 
-- `with_replacement=False` in \[D\]: every resample has the sample's median, so the interval collapses to one number, from 8.0 to 8.0.
+- `with_replacement=False` in \[A\]: every resample has the sample's median, so the interval collapses to one number, from 8.0 to 8.0.
 
 ``` python
-no_replacement = rides.sample(k=120, with_replacement=False)
+no_replacement = rides.sample(120, with_replacement=False)
 percentile(50, no_replacement.column('Minutes'))
 # Output: 8.0
 ```
@@ -170,10 +167,10 @@ np.median(rides.column('Minutes'))
 
 **Your routine for any bootstrap:**
 
-1.  Empty array, then a loop for the number of resamples.
-2.  Resample: same size as the sample, **with** replacement.
-3.  Compute the statistic on the **resample**, and save it with `stats = np.append(stats, ...)`.
-4.  Percentiles: (100 - level) / 2 and 100 minus that.
+1.  Resample: same size as the sample, **with** replacement. `tbl.sample()` does both.
+2.  Compute the statistic on the **resample**.
+3.  Save it with `stats = np.append(stats, ...)`, inside a loop that runs once per resample.
+4.  Percentiles: 50 - level / 2 and 50 + level / 2.
 5.  Sanity check: an interval of zero width means no replacement, and an error from `percentile` means nothing was saved.
 
 **How to spot it:** one random sample, a population number you can't compute (a median, a mean, a proportion), and "confidence interval."
