@@ -104,44 +104,28 @@ One practice set per chapter of *Computational and Inferential Thinking*. Each s
 
 ## Sample problem with a step-by-step solution
 
-A table `video_insights` has one row per video, with columns `Views` (views in the first 24 hours) and `Trend Rank` (the highest trending position, where 1 is the top).
+You know r = 0.5, the mean of x is 10, the SD of x is 2, the mean of y is 50, and the SD of y is 8.
 
-1. Fill in the last line so `calc_su` returns its input array in standard units.
-2. Use it to find the correlation between `Views` and `Trend Rank`.
-
-```python
-def calc_su(array):
-    mean_a = np.mean(array)
-    sd = np.std(array)
-    ...
-
-views_in_su = calc_su(...)
-trends_in_su = calc_su(...)
-corr_value = ...
-```
+1. What is the slope of the regression line predicting y from x?
+2. The intercept?
+3. The prediction at x = 14?
 
 <details>
 <summary><strong>Step-by-step solution</strong></summary>
 
-**Standard units** means subtract the mean, then divide by the standard deviation. After that, the array has mean 0 and SD 1.
+**Answers:** (1) 2 (2) 30 (3) 58
 
-```python
-def calc_su(array):
-    mean_a = np.mean(array)
-    sd = np.std(array)
-    return (array - mean_a) / sd
+**How you'd know to start:** "slope" and "intercept" in original units always come from these two formulas. Write them down before plugging in.
 
-views_in_su = calc_su(video_insights.column("Views"))
-trends_in_su = calc_su(video_insights.column("Trend Rank"))
-corr_value = np.mean(views_in_su * trends_in_su)
-```
+**Step 1. Slope** = r × SD of y / SD of x = 0.5 × 8 / 2 = 2.
 
-**Why the last line works:** once both variables are in standard units, the correlation $r$ is the average of their products. Each SD is already 1, so there's nothing left to divide by.
+**Step 2. Intercept** = mean of y minus slope × mean of x = 50 - 2 × 10 = 30.
 
-**Tips:**
-- Make sure the column is numeric. You can't do math on a string column like `Title`.
-- Use `np.std`, the SD Data 8 uses, so the result has SD exactly 1.
-- Data 8 uses the `datascience` library, so you write `table.column("Views")`. In pandas, you'd write `df["Views"]`. The idea is the same.
+**Step 3. Predict.** 2 × 14 + 30 = 58.
+
+**Check yourself:** x = 14 is 2 SDs above average. In standard units the prediction is 0.5 × 2 = 1 SD above, and 50 + 8 = 58. Both ways agree.
+
+More problems like this, from warm-ups to full final questions, are in the [Chapter 15 practice set](data8_ch15_prediction_practice.pdf), with a full walkthrough in [The regression line: correlation, slope and intercept](data8_ch15_prediction_walkthrough.md).
 
 </details>
 
