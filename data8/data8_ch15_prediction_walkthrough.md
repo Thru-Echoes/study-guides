@@ -48,7 +48,7 @@ intercept = line.item(1)
 
 ## Step-by-step solution
 
-**Answers:** \[A\] `np.mean(su(x) * su(y))` \[B\] `r * np.std(y) / np.std(x)` \[C\] `np.mean(y) - slope * np.mean(x)`. For `study`, r is about 0.92, the slope about 3.93 points per hour, and the intercept about 45.39 points. iv: the slope and intercept of the line predicting **Hours** from Score, a different line.
+**Answers:** \[A\] `np.mean(su(x) * su(y))` \[B\] `r * np.std(y) / np.std(x)` \[C\] `np.mean(y) - slope * np.mean(x)`. Running the code on the 60 rows of `study` gives r about 0.92, a slope of about 3.93 points per hour, and an intercept of about 45.39 points. These numbers come from the computer, not from you: the question asks only for code. iv: the slope and intercept of the line predicting **Hours** from Score, a different line.
 
 **How you'd know to start:** inside the function, `y` is always the thing being predicted and `x` the thing you predict from. Write every formula in terms of `x` and `y`, never `Hours` or `Score`.
 

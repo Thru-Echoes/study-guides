@@ -12,11 +12,11 @@ A food allergy affects 1 in 400 people. A skin test for it is positive for 98% o
 
 ## The problem
 
-A person picked at random tests positive. What's the chance they have the allergy? Give three decimals.
+A person picked at random tests positive. What's the chance they have the allergy? You may leave it unsimplified.
 
 ## Step-by-step solution
 
-**Answer:** about 0.076
+**Answer:** 0.0025 × 0.98 / (0.0025 × 0.98 + 0.9975 × 0.03), which is 98 / 1,295, about 0.076
 
 **How you'd know to start:** draw the tree (allergy or not, then positive or not) and keep only the **positive** paths.
 
