@@ -6,7 +6,7 @@ Free final practice for UC Berkeley Data 100 (Data100), Principles and Technique
 
 | PDF or page | What it is |
 |---|---|
-| [Final Practice](data100_uc_berkeley_final_practice_2026.pdf) | Practice in 10 parts, from Warm-up to Challenge. Part 1 asks each data question in both pandas and SQL. Step-by-step solutions for 5, one of them (7.2, thresholds and the confusion matrix) a full walkthrough. 13 pages. |
+| [Final Practice](data100_uc_berkeley_final_practice_2026.pdf) | Practice in 10 parts, from Warm-up to Challenge. Part 1 asks each data question in both pandas and SQL. Step-by-step solutions for 5, one of them (7.2, thresholds and the confusion matrix) a full walkthrough. Part 1 opens with a table of Data 8, pandas, and SQL habits. 14 pages. |
 | [Walkthrough: thresholds, precision, recall, and the confusion matrix](data100_uc_berkeley_final_walkthrough_precision_recall_threshold_2026.md) | Problem 7.2 worked in full as a readable page: the big idea, a picture, why each option is right or wrong, and what the common bug looks like. |
 | [Final Tips and Pitfalls](data100_uc_berkeley_final_tips_and_pitfalls_2026.pdf) | The traps recent finals set, each with a short example and the rule. Part 1 covers reading the exam, and Parts 2 to 9 go topic by topic. 7 pages. |
 

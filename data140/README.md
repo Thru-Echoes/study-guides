@@ -6,7 +6,7 @@ Free final and midterm practice for UC Berkeley Data 140 (Data140), Probability 
 
 | PDF | What it is |
 |---|---|
-| [Final Practice](data140_uc_berkeley_final_practice_2026.pdf) | 25 problems in 9 parts, from Warm-up to Challenge. Step-by-step solutions for 5, one of them (7.2, a beta prior with binomial data and the posterior) a full walkthrough. 11 pages. |
+| [Final Practice](data140_uc_berkeley_final_practice_2026.pdf) | 25 problems in 9 parts, from Warm-up to Challenge. Step-by-step solutions for 5, one of them (7.2, a beta prior with binomial data and the posterior) a full walkthrough. 12 pages. |
 | [Walkthrough: a beta prior, binomial data, and the posterior](data140_uc_berkeley_final_walkthrough_beta_binomial_posterior_2026.md) | Problem 7.2 worked in full as a readable page: the big idea, a picture, why each option is right or wrong, and what the common bug looks like. |
 | [Final Tips and Pitfalls](data140_uc_berkeley_final_tips_and_pitfalls_2026.pdf) | 25 traps, each with a checked example and the rule. Part 1 covers reading the exam, and Parts 2 to 7 go topic by topic. 6 pages. |
 
