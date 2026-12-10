@@ -8,7 +8,7 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 11: assessing a mod
 
 ## The problem
 
-Campus housing says that 60% of its 6,000 residents want quiet hours to start later. Priya thinks the true share is lower. She asks 200 residents chosen at random and stores their answers in the table `survey`, one row per resident:
+Campus housing says that 60% of its 6,000 residents want quiet hours to start later. Priya thinks the true share is lower. She asks 200 residents chosen at random (6,000 is large compared with 200, so treat them as random draws with replacement) and stores their answers in the table `survey`, one row per resident:
 
 - `Resident` (int): an ID number for the resident.
 - `Later` (bool): `True` if the resident wants quiet hours to start later.
@@ -191,7 +191,7 @@ np.count_nonzero(simulated <= 108) / 10000
 2.  The null is the one with exact chances. Simulate only that.
 3.  Ask "if the alternative is true, is the statistic big or small?" Distances (absolute values, TVD) only fit "different."
 4.  Match the tail: small means `<=`, big means `>=`.
-5.  Sanity check: a p-value of 1, or near 1, means a units or direction mistake.
+5.  Sanity check: a p-value of 1, or near 1, is a sign to recheck units and direction.
 
 **How to spot it:** a claimed percentage for a whole population, one random sample, and a claim that the true share is higher or lower.
 

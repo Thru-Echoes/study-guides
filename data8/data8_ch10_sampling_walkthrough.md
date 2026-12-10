@@ -26,7 +26,7 @@ np.count_nonzero(___[C]___) / 10000
 
 - **iii.** Fill in blank \[C\].
 
-**iv.** Which is closest to the answer?
+**iv.** In one run of the finished code, 163 of the 10,000 simulated counts were 20 or fewer. Which is closest to the answer?
 
 - A. 0.20
 - B. 0.10
@@ -39,7 +39,7 @@ np.count_nonzero(___[C]___) / 10000
 
 **How you'd know to start:** a model with chances for each category ("30% red, 70% green") means `sample_proportions`. "20 or fewer" means `<= 20`.
 
-**The big idea of Chapter 10.** A statistic (here, the number of red candies in a sample) comes out different every time you draw a new sample. To see how it behaves, you draw thousands of samples from a population you know, compute the statistic for each one, and look at the pile of results. That pile, the **empirical distribution of the statistic**, answers "how often would I see 20 or fewer red?"
+**The big idea of Chapter 10.** A statistic (here, the number of red candies in a sample) can come out different each time you draw a new sample. To see how it behaves, you draw thousands of samples from a population you know, compute the statistic for each one, and look at the pile of results. That pile, the **empirical distribution of the statistic**, answers "how often would I see 20 or fewer red?"
 
 **Picture it.** One loop pass makes one sample and keeps one number. The loop builds the pile.
 
