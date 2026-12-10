@@ -22,7 +22,7 @@ A scooter company takes a random sample of 120 rides in Berkeley and records how
 
 ## The problem
 
-Fill in the blanks so `bootstrap_medians` returns 2,000 bootstrapped medians of `rides`. Then fill in the last two lines to make a **90%** confidence interval for the median ride time of all rides.
+Fill in the blanks so `bootstrap_medians` returns 2,000 bootstrapped medians of `rides`, using Data 8's `percentile(50, ...)` for each median. Then fill in the last two lines to make a **90%** confidence interval for the median ride time of all rides.
 
 ``` python
 def one_resampled_median():
@@ -171,7 +171,7 @@ np.median(rides.column('Minutes'))
 2.  Compute the statistic on the **resample**.
 3.  Save it with `stats = np.append(stats, ...)`, inside a loop that runs once per resample.
 4.  Percentiles: 50 - level / 2 and 50 + level / 2.
-5.  Sanity check: an interval of zero width means no replacement, and an error from `percentile` means the loop kept one number instead of building an array.
+5.  Sanity check: an interval of zero width usually means no replacement, and an error from `percentile` often means the loop kept one number instead of building an array.
 
 **How to spot it:** one random sample, a population number you can't compute (a median, a mean, a proportion), and "confidence interval."
 

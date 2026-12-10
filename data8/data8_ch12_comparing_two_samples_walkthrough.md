@@ -8,7 +8,7 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 12: A/B testing, th
 
 ## The data
 
-The table `sleep` has hours of sleep for 12 people who used a phone in bed and 10 who didn't. The alternative is that **people who use a phone in bed sleep less**.
+The table `sleep` has hours of sleep for 12 people who chose to use a phone in bed and 10 who didn't. The Phone group averages 6.375 hours and the No phone group 6.8. The alternative is that **people who use a phone in bed sleep less**.
 
 `sleep` has one row per person:
 
@@ -56,7 +56,7 @@ p_value = np.count_nonzero(___[D]___) / 10000
 
 - **iv.** Fill in blank \[D\].
 
-**v.** What is `observed`, about what is `p_value`, and what do you conclude at a 5% cutoff?
+**v.** What is `observed`? In one run, about 3% of the 10,000 simulated differences are at or below it. About what is `p_value`, and what do you conclude at a 5% cutoff?
 
 ## Step-by-step solution
 
@@ -201,8 +201,8 @@ phone_minus_no_phone(wrong_table, 'Group') == observed
 1.  Name the three pieces: one real number, a pile of fake numbers, and a comparison. Point to the line that makes each.
 2.  Real number: the statistic on the real labels, computed once before the loop. Check the alphabetical order of the groups.
 3.  Fake numbers: shuffle the labels **without** replacement and group by the **shuffled** labels, with the same function.
-4.  Comparison: count the fakes at least as extreme as the real one and divide by the number of fakes. The sign of the statistic under the alternative picks `<=` or `>=`.
-5.  Sanity check: the pile is centered at 0, and a p-value near 1 means recheck the sign.
+4.  Comparison: count the fakes at least as extreme as the real one and divide by the number of fakes. For a difference, the sign of the statistic under the alternative picks `<=` or `>=`. For a distance, it's always `>=`.
+5.  Sanity check: for a difference of means, the pile is centered near 0, and a p-value near 1 means recheck the sign.
 
 **How to spot it:** two groups of numbers, a difference of means, and "shuffle" or "permutation" in the question.
 

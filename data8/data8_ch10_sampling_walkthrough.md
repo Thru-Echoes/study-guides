@@ -8,7 +8,7 @@ UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 10: probability and
 
 ## The problem
 
-A bag of candy is 30% red and 70% green. You want the chance that a random sample of 100 candies has **20 or fewer** red ones. Fill in the blanks.
+A huge bag of candy is 30% red and 70% green, so drawing 100 candies at random is like drawing with replacement. You want the chance that the sample has **20 or fewer** red ones. Fill in the blanks.
 
 ``` python
 model = make_array(0.3, 0.7)
@@ -35,7 +35,7 @@ np.count_nonzero(___[C]___) / 10000
 
 ## Step-by-step solution
 
-**Answers:** \[A\] `sample_proportions(100, model)` \[B\] `np.round(proportions.item(0) * 100)` \[C\] `red_counts <= 20`. For iv, C, about 0.013.
+**Answers:** \[A\] `sample_proportions(100, model)` \[B\] `np.round(proportions.item(0) * 100)` \[C\] `red_counts <= 20`. For iv, C, about 0.016.
 
 **How you'd know to start:** a model with chances for each category ("30% red, 70% green") means `sample_proportions`. "20 or fewer" means `<= 20`.
 
@@ -96,7 +96,7 @@ for i in np.arange(10000):
     red_counts = np.append(red_counts, np.round(proportions.item(0) * 100))
 
 np.count_nonzero(red_counts <= 20) / 10000
-# Output: near 0.013 (within 0.006)
+# Output: near 0.0165 (within 0.004)
 ```
 
 | Choice for \[C\]   | Verdict                                               |
@@ -106,7 +106,7 @@ np.count_nonzero(red_counts <= 20) / 10000
 | `red_counts == 20` | Wrong. Only exactly 20, not "or fewer."               |
 | `red_counts >= 20` | Wrong side. That's "20 or more," almost every sample. |
 
-**What the bug looks like:** a units mistake doesn't crash. It gives an answer that's too clean. If \[B\] keeps the proportion, every value is at most 1, so every one is "20 or fewer" and the answer is exactly 1. If \[B\] takes green, every count is near 70, so the answer is exactly 0.
+**What the bug looks like:** a units mistake doesn't crash. It gives an answer that's too clean. If \[B\] keeps the proportion, every value is at most 1, so every one is "20 or fewer" and the answer is exactly 1. If \[B\] takes green, the counts sit near 70, so the answer is 0 or almost exactly 0.
 
 ``` python
 proportion_bug = make_array()
@@ -121,7 +121,7 @@ np.count_nonzero(green_bug <= 20) / 1000
 # Output: 0.0
 ```
 
-**Step 4. Check it makes sense (iv).** You expect about 30 red. 20 or fewer is far below that, so it's rare, about 1 sample in 75. It's not 0, because chance can still give 20.
+**Step 4. Check it makes sense (iv).** You expect about 30 red. 20 or fewer is far below that, so it's rare, about 1 sample in 60. It's not 0, because chance can still give 20.
 
 ``` text
  red counts in 10,000 samples of 100
@@ -132,7 +132,7 @@ np.count_nonzero(green_bug <= 20) / 1000
  ////##############################
  ---+-----------+-----------------
    20          30
-  //// = 20 or fewer, about 1.3% of samples
+  //// = 20 or fewer, about 1.6% of samples
 ```
 
 | Choice for iv | Verdict |

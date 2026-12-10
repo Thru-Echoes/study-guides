@@ -1,6 +1,6 @@
 # UC Berkeley Data 8, Chapter 9 (Randomness): Probability Without Replacement: Add, Multiply, and the Complement Rule, Step by Step
 
-UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 9: conditionals, iteration, simulation, Monty Hall, and finding probabilities.
+UC Berkeley Data 8, Fall 2026. Practice for textbook Chapter 9: conditionals, iteration, simulation, a game where switching pays, and finding probabilities.
 
 **Bring a classmate, and you each get 50% off.** When a friend you refer books a session with me, you each get 50% off a one-hour session. Limit: 5 discounted hours per person. Offer ends December 18, 2026.
 

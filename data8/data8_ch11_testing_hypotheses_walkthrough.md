@@ -62,7 +62,7 @@ p_value = ___[B]___
 
 - **ii.** Fill in blank \[B\].
 
-**(f)** Priya uses a 5% cutoff. In her simulation, about 5% of `simulated` is 108 or less. Which can she conclude? Select all that apply.
+**(f)** Priya uses a 5% cutoff. In her simulation, 4.9% of `simulated` is 108 or less. Which can she conclude? Select all that apply.
 
 - A. Fewer than 60% of all residents want later quiet hours. The test shows it for certain.
 - B. The data favor the claim that fewer than 60% of all residents want later quiet hours.
@@ -155,7 +155,7 @@ np.count_nonzero(wrong <= 106) / 1000
 # Output: 1.0
 ```
 
-**Step 6. (f) Read the cutoff off the picture.** "About 5% of `simulated` is 108 or less" puts the 5% line at 108. The real 106 is past it, toward the alternative.
+**Step 6. (f) Read the cutoff off the picture.** "4.9% of `simulated` is 108 or less" puts the 5% line just above 108. The real 106 is past it, toward the alternative, so at most 4.9% of `simulated` is 106 or less.
 
 ``` text
  counts of True in 10,000 fake samples, if 60% of everyone says True
@@ -166,7 +166,7 @@ np.count_nonzero(wrong <= 106) / 1000
  ////######################################
  --+---+-----------------+------------------
   106 108               120
-   |   '-- 5% line: the bottom 5% is at or below 108
+   |   '-- 4.9% of simulated values are at or below 108
    '------ observed, past the line, so the p-value is under 5%
 ```
 
