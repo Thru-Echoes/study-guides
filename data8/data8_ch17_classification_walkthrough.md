@@ -33,7 +33,7 @@ test = drinks_su.take(np.arange(30, 40))
 
 **IMPORTANT:** This tests the same idea as a question on the Spring 2025 final.
 
-`classify` should return the majority `Kind` among the k nearest training drinks. With only two kinds, it counts the Coffee votes and checks whether they're a majority. Fill in the blanks.
+`classify` votes among the k nearest training drinks. With only two kinds, it counts the Coffee votes and checks whether they're more than half. `distance`, from the setup, returns one distance per training drink, in the same order as `train`. Fill in the blanks.
 
 ``` python
 def classify(new_row, k):
@@ -99,7 +99,7 @@ def distance(p1, p2, new_row):
 | Choice for \[B\] | Verdict |
 |----|----|
 | `np.count_nonzero(nearest.column('Kind') == 'Coffee')` | Correct. A number from 0 to k. |
-| `nearest.column('Kind') == 'Coffee'` | Wrong. That's k True/False values, not a count, and `if` can't decide whether an array is true. |
+| `nearest.column('Kind') == 'Coffee'` | Wrong. That's k True/False values, not a count, and `if` can't decide whether an array of more than one element is true. |
 | `nearest.where('Kind', 'Coffee')` | Wrong. That's a table of the Coffee neighbors. Add `.num_rows` and it works. |
 
 **Step 3. \[C\]: a majority.** More than half of k votes wins.
@@ -125,7 +125,7 @@ classify(test.row(0), 5)
 
 **Step 4. iv: an even k.** 2 \> 4 / 2 is False, so a 2 to 2 tie falls through to `return 'Tea'`. The code quietly breaks every tie in Tea's favor. With two kinds, an odd k can't tie, which is why k is usually odd.
 
-**What the bug looks like:** the \[B\] bug with no count crashes the moment `if` sees an array.
+**What the bug looks like:** with k more than 1, the \[B\] bug with no count crashes the moment `if` sees an array. (With k = 1 it doesn't crash: a one-element array is allowed in an `if`.)
 
 ``` python
 if make_array(True, False, True):
@@ -137,7 +137,7 @@ The `take(np.arange(k)).sort('Distance')` bug doesn't crash. It just votes with 
 
 **Your routine for any k-nearest-neighbor code:**
 
-1.  Distance from the new row to **every** training row, in standard units, with no label in it.
+1.  Distance from the new row to **every** training row, with no label in it. Use standard units when the features are on different scales.
 2.  Sort ascending by distance, **then** `take(np.arange(k))`.
 3.  Count the votes for one class, and compare with k / 2. With more than two classes, `group` the label and sort by `count` instead.
 4.  Sanity check: an odd k, and one new row you can check by hand.

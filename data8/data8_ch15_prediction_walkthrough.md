@@ -44,11 +44,11 @@ intercept = line.item(1)
 
 - **iii.** Fill in blank \[C\].
 
-**iv.** What does `get_line(study.column('Score'), study.column('Hours'))` return?
+**iv.** Describe what `get_line(study.column('Score'), study.column('Hours'))` returns. No numbers are needed.
 
 ## Step-by-step solution
 
-**Answers:** \[A\] `np.mean(su(x) * su(y))` \[B\] `r * np.std(y) / np.std(x)` \[C\] `np.mean(y) - slope * np.mean(x)`. Running the code on the 60 rows of `study` gives r about 0.92, a slope of about 3.93 points per hour, and an intercept of about 45.39 points. These numbers come from the computer, not from you: the question asks only for code. iv: the slope and intercept of the line predicting **Hours** from Score, a different line.
+**Answers:** \[A\] `np.mean(su(x) * su(y))` \[B\] `r * np.std(y) / np.std(x)` \[C\] `np.mean(y) - slope * np.mean(x)`. Running the code on the 60 rows of `study` gives r about 0.92, a slope of about 3.93 points per hour, and an intercept of about 45.39 points. These numbers come from the computer, not from you: parts i to iii ask only for code. iv: the slope and intercept of the line predicting **Hours** from Score, a different line.
 
 **How you'd know to start:** inside the function, `y` is always the thing being predicted and `x` the thing you predict from. Write every formula in terms of `x` and `y`, never `Hours` or `Score`.
 
@@ -93,7 +93,7 @@ def su(arr):
 | `r * np.mean(y) / np.mean(x)` | slope about 11.3 | Wrong. Averages decide where the line sits, not how steep it is. |
 | `r` | slope about 0.92 | Wrong outside standard units. That's only the slope after converting both to standard units. |
 
-**Unit check:** for `study` the slope must be in points per hour. `np.std(y)` is in points and `np.std(x)` is in hours, so only y over x gives points per hour.
+**Unit check:** for `study` the slope must be in points per hour. `np.std(y)` is in points and `np.std(x)` is in hours, so y over x has the right units and x over y doesn't. Units can't rule out the means ratio, though: it's also points per hour. What rules it out is the idea itself: SDs set how steep the line is, and means set where it sits.
 
 **Step 3. Blank \[C\]: the intercept.** The regression line always passes through the point of averages, (mean of x, mean of y). Plug that point into y = slope × x + intercept and solve for the intercept.
 
@@ -134,16 +134,16 @@ round(1 / slope, 3)
 # Output: 0.254
 ```
 
-**What the bug looks like:** the fastest check is that the line passes through the point of averages. Plug in the mean of `Hours`. If you don't get the mean of `Score` back, \[C\] (or \[B\]) is wrong.
+**What the bug looks like:** the fastest check is that the line passes through the point of averages. Plug in the mean of `Hours`. If you don't get the mean of `Score` back, \[C\] is wrong. This check can't catch a wrong \[B\], because \[C\] builds the intercept from whatever slope \[B\] gives, and that line still passes through the point of averages.
 
 ``` python
 round(slope * np.mean(x) + intercept, 2) == round(np.mean(y), 2)
 # Output: True
 ```
 
-A second check: r is always between -1 and 1. A value in the hundreds means \[A\] skipped standard units.
+A second check: r is always between -1 and 1. For these data, an average of raw products lands far outside that range, so a value outside it means \[A\] is wrong, most often because it skipped standard units.
 
-**Regression to the mean, in one line.** A student who studied 2 SDs more than average is predicted to score only r × 2, about 1.85 SDs, above average. Unless r is 1 or -1, predictions are always less extreme than the input. That's also why predicting Hours from Score needs its own line, with SD(Hours) / SD(Score), instead of solving this line for Hours.
+**Regression to the mean, in one line.** A student who studied 2 SDs more than average is predicted to score only r × 2, about 1.85 SDs, above average. Unless r is 1 or -1, every prediction is closer to average than its input, except an input right at the average, which predicts the average. That's also why predicting Hours from Score needs its own line, with SD(Hours) / SD(Score), instead of solving this line for Hours.
 
 **Your routine for any regression line:**
 

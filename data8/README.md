@@ -6,7 +6,7 @@ Free practice for UC Berkeley Data 8 (Data8), Foundations of Data Science, also 
 
 | PDF | What it is |
 |---|---|
-| [Final Study Guide (Version A)](data8_uc_berkeley_final_study_guide_2026.pdf) | About one final's worth of practice on every topic from tables to Bayes, plus project and text questions. The big ideas come first in plain words, then in the textbook's exact words. Step-by-step solutions for 5 problems, one of them (3.2, a TVD hypothesis test) a full walkthrough. 17 pages. |
+| [Final Study Guide (Version A)](data8_uc_berkeley_final_study_guide_2026.pdf) | Practice on every topic from tables to Bayes, plus project and text questions. It ends with four long questions that follow one situation through many topics, the way most of a Data 8 final is written, so it runs longer than one final. The big ideas come first in plain words, then in the textbook's exact words. Step-by-step solutions for 5 problems, one of them (3.2, a TVD hypothesis test) a full walkthrough. 24 pages. |
 | [Walkthrough: a hypothesis test with TVD](data8_uc_berkeley_final_walkthrough_tvd_hypothesis_test_2026.md) | Problem 3.2 worked in full as a readable page: the big idea, a picture, why each option is right or wrong, and what the common bug looks like. |
 | [Final Tips and Pitfalls](data8_uc_berkeley_final_tips_and_pitfalls_2026.pdf) | The traps past Data 8 finals set, each with a short example and the rule to remember. Part 1 covers reading the exam, and Parts 2 to 10 go topic by topic. 11 pages. |
 
@@ -14,7 +14,7 @@ Free practice for UC Berkeley Data 8 (Data8), Foundations of Data Science, also 
 
 1. A p-value, a confidence level, and a cutoff describe the method, not this one result.
 2. Bootstrap with replacement, same size. A/B test by shuffling labels, without replacement.
-3. Only a randomized experiment supports "causes."
+3. A rejection supports "causes" only when chance decided who got the treatment.
 4. Use standard units for r, for regression in standard units, and for nearest-neighbor distances.
 5. Neighbors and fitting use the training set. Accuracy uses the test set.
 6. P(A given B) isn't P(B given A). Draw the tree.
@@ -91,9 +91,9 @@ One practice set per chapter of *Computational and Inferential Thinking*. Each s
 | 11. Testing Hypotheses | Null and alternative hypotheses, test statistics, the total variation distance, p-values, and error probabilities | [Chapter 11 practice](data8_ch11_testing_hypotheses_practice.pdf) | 1.1, 1.2, 1.3 | [6.1 A hypothesis test for a proportion, from null to p-value](data8_ch11_testing_hypotheses_walkthrough.md) |
 | 12. Comparing Two Samples | A/B testing, the difference of means, shuffling labels, and randomized controlled experiments and causality | [Chapter 12 practice](data8_ch12_comparing_two_samples_practice.pdf) | 1.1, 1.2, 1.3 | [2.1 A/B testing with a permutation test (shuffling labels)](data8_ch12_comparing_two_samples_walkthrough.md) |
 | 13. Estimation | Percentiles, the bootstrap, confidence intervals, and using an interval to test a hypothesis | [Chapter 13 practice](data8_ch13_estimation_practice.pdf) | 1.1, 1.2, 1.3 | [2.1 A bootstrap confidence interval for the median](data8_ch13_estimation_walkthrough.md) |
-| 15. Prediction | Correlation, the regression line, least squares, `minimize`, and reading residuals | [Chapter 15 practice](data8_ch15_prediction_practice.pdf) | 1.1, 1.3, 1.4 | [2.1 The regression line: correlation, slope and intercept](data8_ch15_prediction_walkthrough.md) |
+| 15. Prediction | Correlation, the regression line, least squares, `minimize`, reading residuals, and judging from the plots whether a line fits | [Chapter 15 practice](data8_ch15_prediction_practice.pdf) | 1.1, 1.3, 1.4 | [2.1 The regression line: correlation, slope and intercept](data8_ch15_prediction_walkthrough.md) |
 | 16. Inference for Regression | The regression model, bootstrapping the slope, testing whether the true slope is 0, and intervals for predictions | [Chapter 16 practice](data8_ch16_inference_for_regression_practice.pdf) | 1.1, 1.2, 1.4 | [2.2 Bootstrapping the regression slope and testing for no association](data8_ch16_inference_for_regression_walkthrough.md) |
-| 17. Classification | Nearest neighbors, training and test sets, distance between rows, writing a classifier, accuracy, and classifying text | [Chapter 17 practice](data8_ch17_classification_practice.pdf) | 1.1, 1.3, 1.4 | [3.2 Writing a k-nearest-neighbor classifier](data8_ch17_classification_walkthrough.md) |
+| 17. Classification | Nearest neighbors, training and test sets, distance between rows, writing a classifier, accuracy, classifying text, and predicting a number from the nearest neighbors | [Chapter 17 practice](data8_ch17_classification_practice.pdf) | 1.1, 1.3, 1.4 | [3.2 Writing a k-nearest-neighbor classifier](data8_ch17_classification_walkthrough.md) |
 | 18. Updating Predictions | Prior, likelihood, and posterior, tree diagrams, Bayes' rule, and updating a belief with new evidence | [Chapter 18 practice](data8_ch18_updating_predictions_practice.pdf) | 1.1, 1.2, 1.4 | [2.1 Bayes' rule and the positive test](data8_ch18_updating_predictions_walkthrough.md) |
 
 ## 2025 study guide
@@ -132,7 +132,7 @@ More problems like this, from warm-ups to full final questions, are in the [Chap
 ## How to use these
 
 1. Start with the chapter sets for the topics that feel shaky. Work the warm-ups with their solutions and read the full walkthrough, then try the exam-style parts on your own.
-2. Take the Final Study Guide like a practice final, then check the five worked solutions.
+2. Work the Final Study Guide like a practice final, saving the four long questions at the end for a timed run, then check the five worked solutions.
 3. The night before, read the Tips and Pitfalls guide and its six rules.
 
 ## Want 1:1 help?

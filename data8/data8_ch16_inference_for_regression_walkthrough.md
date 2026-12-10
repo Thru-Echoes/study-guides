@@ -29,7 +29,7 @@ def su(arr):
 
 ## The problem
 
-Fill in the blanks to bootstrap the slope 1000 times and build a 95% interval.
+`slope(tbl)` from 2.1 takes a table and returns the slope of `Drinks` on `Temp` for that table. Using it, fill in the blanks to bootstrap the slope 1000 times and build a 95% interval.
 
 ``` python
 slopes = make_array()
@@ -52,7 +52,7 @@ right = percentile(97.5, slopes)
 
 **How you'd know to start:** every bootstrap loop has the same three moves: **resample**, compute the statistic on the resample, **append**.
 
-**The big idea of Chapter 16.** Behind the scatter plot there is a **true line**, and each day's drink count is that line plus random noise. The slope you compute from 40 days is one noisy estimate of the true slope, and another 40 days would give a slightly different one. The question is whether the true slope could be 0, meaning no linear association at all. The tool is the Chapter 13 bootstrap, applied to **rows** so each temperature stays with its drink count: refit the line on each resample, and the middle 95% of those slopes is the interval for the true slope.
+**The big idea of Chapter 16.** The regression model **assumes** that behind the scatter plot there is a **true line**, and each day's drink count is that line plus random noise. The slope you compute from 40 days is one noisy estimate of the true slope, and another 40 days would give a slightly different one. The question is whether the true slope could be 0, meaning no linear association at all. The tool is the Chapter 13 bootstrap, applied to **rows** so each temperature stays with its drink count: refit the line on each resample, and the middle 95% of those slopes is the interval for the true slope.
 
 **Picture it.** Resampling rows keeps every (Temp, Drinks) pair together. Some days show up twice, some not at all, and the line tilts a little.
 
@@ -63,7 +63,7 @@ right = percentile(97.5, slopes)
  92    188       --->      67    108     <- day 1
  76    125                 92    188     <- day 2 again
  ...                       ...           (day 3 left out this time)
- slope 2.69                slope 2.61 (for example), then 2.77, ... x1,000
+ slope 2.69 (computer)     slope 2.61 (for example), then 2.77, ... x1,000
 ```
 
 The loop calls `slope`, a function that takes a **table**, so it works on every resample:
@@ -138,7 +138,7 @@ percentile(0.025, slopes) == min(slopes)
 # Output: True
 ```
 
-**Step 4. Use the interval as a test.** The null says the true slope is 0 (no linear association). The levels match (95% goes with a 5% cutoff), and 0 is outside (2.33, 3.0), so reject. Warmer days go with more iced drinks. If the interval had been a 90% interval, you could only test at a 10% cutoff.
+**Step 4. Use the interval as a test.** The null says the true slope is 0 (no linear association). The levels match (95% goes with a 5% cutoff), and 0 is outside (2.33, 3.0), so reject. Warmer days go with more iced drinks. A 90% interval would match a 10% cutoff instead.
 
 **Your routine for bootstrapping a slope (or any statistic of a table):**
 
@@ -146,7 +146,7 @@ percentile(0.025, slopes) == min(slopes)
 2.  Resample the **rows**, same size, with replacement: `tbl.sample()`.
 3.  Compute on the resample and save with `x = np.append(x, ...)`.
 4.  Percentiles (100 - level) / 2 and 100 minus that, on a 0 to 100 scale.
-5.  Check that the level matches the cutoff, then ask whether 0 is in the interval.
+5.  To test "the true slope is 0," check that the level matches the cutoff, then ask whether 0 is in the interval.
 
 **How to spot it:** "bootstrap," a regression slope, and "is there a linear association?" or "is the true slope 0?"
 
