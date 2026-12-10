@@ -28,7 +28,7 @@ Who is right? For each of the others, say what question their expression **does*
 
 ## Step-by-step solution
 
-**Answers:** (a) 6/15 + 1/15 (b) 5/15 × 6/14 (c) 1 - (12/15 × 11/14 × 10/13 × 9/12), about 0.637 (d) Cal. Ana's is the answer if each ticket were put back, about 0.590. Ben's answers no question: it adds chances of events that can happen together. (e) 6/15 × 5/14 × 4/13 × 3/12, about 0.011
+**Answers:** (a) 6/15 + 1/15 (b) 5/15 × 6/14 (c) 1 - (12/15 × 11/14 × 10/13 × 9/12), about 0.637 (d) Cal. Ana's is the answer if each ticket were put back, about 0.590. Ben's isn't a chance at all: 4 × 3/15 = 0.8 is the average number of "try again" tickets in four draws. It adds chances of events that can happen together. (e) 6/15 × 5/14 × 4/13 × 3/12, about 0.011
 
 **How you'd know to start:** read each question for its connecting word. "Or" (and the two can't both happen) means add. "And then" means multiply. "At least one" means flip to "none" and subtract from 1. Then ask whether tickets are put back, because that decides whether the chances change from one draw to the next.
 
@@ -59,7 +59,7 @@ Who is right? For each of the others, say what question their expression **does*
 | Choice for (c) | What it really computes | Verdict |
 |----|----|----|
 | Ana: 1 - (12/15) \*\* 4 | At least one "try again," if every ticket were put back | Wrong here. It keeps 12/15 for every draw, but the jar shrinks. |
-| Ben: 4 \* 3/15 | Nothing useful | Wrong. Adding the four draws' chances counts draws with two "try again" tickets twice. With 6 draws it would pass 1. |
+| Ben: 4 \* 3/15 | Not this question | Wrong. Adding the four draws' chances counts draws with two "try again" tickets twice. With 6 draws it would pass 1. |
 | Cal: 1 - (12/15 \* 11/14 \* 10/13 \* 9/12) | At least one "try again," without putting back | **Correct** |
 
 **Step 5. Check (c) by drawing from the jar 10,000 times.** `sample(4, with_replacement=False)` draws 4 tickets without putting any back.
@@ -97,7 +97,7 @@ np.average(try_found_wrong)
 **Your routine for any "chance of" question:**
 
 1.  Underline the connecting word: "or" adds, "and then" multiplies, "at least one" flips to "none."
-2.  Ask "put back or not?" Not put back means each fraction's bottom drops by one.
+2.  Ask "put back or not?" Not put back means each fraction's bottom drops by one. The top drops only if the ticket just drawn was the kind you're counting.
 3.  Write the one-path product for "none," then subtract from 1.
 4.  Sanity check: every answer is between 0 and 1, and a with-replacement answer to a without-replacement question is the classic trap.
 
