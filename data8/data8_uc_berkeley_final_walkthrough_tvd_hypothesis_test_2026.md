@@ -8,11 +8,11 @@ UC Berkeley Data 8, Fall 2026. The final is Tuesday, December 15, 11:30am to 2:3
 
 ## The problem
 
-A snack machine claims it gives three flavors in a 40% / 30% / 30% split. In 200 snacks you got 70, 80, and 50. Run the full test at a 5% cutoff.
+A snack machine claims it gives three flavors in a 40% / 30% / 30% split, each snack chosen independently. In 200 snacks you got 70, 80, and 50. Run the full test at a 5% cutoff. When the computer simulates 10,000 samples of 200 snacks from the claim, about 90 of them have a TVD at least as big as yours.
 
 ## Step-by-step solution
 
-**Answer:** observed TVD 0.1, p-value about 0.009. Reject the null: the machine doesn't seem to give a 40/30/30 split.
+**Answer:** observed TVD 0.1. Simulating 10,000 times gives a p-value of about 0.009 (the computer's number, not a hand calculation). Reject the null: the machine doesn't seem to give a 40/30/30 split.
 
 **How you'd know to start:** one sample, **three** categories, and a claimed split. That combination means a TVD test against the model.
 
@@ -88,7 +88,7 @@ np.count_nonzero(tvds >= observed_tvd) / 10000
 | Choice for the tail | Verdict |
 |----|----|
 | `tvds >= observed_tvd` | Correct. A TVD can't be negative, and only "far from the model" is evidence, so the tail is always on the right. |
-| `tvds <= observed_tvd` | Wrong. That counts samples **closer** to the model than ours, about 99% of them. |
+| `tvds <= observed_tvd` | Wrong. That counts samples closer to the model than ours, or tied with it, about 99% of them. |
 | `abs(tvds) >= abs(observed_tvd)` | Same as `>=`, since TVDs are never negative. The `abs` does nothing. |
 
 About 0.9% of simulated TVDs are as big as ours. That's below 5%, so reject the null.
@@ -98,7 +98,7 @@ About 0.9% of simulated TVDs are as big as ours. That's below 5%, so reject the 
 **Your routine for any test against a model:**
 
 1.  Name the model (the null) and check you could simulate it.
-2.  Two categories with a direction: use a count or proportion, and pick the tail. Three or more categories, or no direction: use the TVD, and the tail is always `>=`.
+2.  Two categories with a direction: use a count or proportion, and pick the tail. Three or more categories and no direction: Data 8 uses the TVD, and the tail is always `>=`.
 3.  Simulate the **same** statistic from the model, with the **same** sample size.
 4.  p-value = share of simulated values at least as extreme as the observed one. Compare with the cutoff.
 

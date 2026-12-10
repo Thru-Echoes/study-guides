@@ -63,7 +63,7 @@ p_allergy
 | about 0.082 | 0.00245 / 0.029925 | Wrong. That compares the two paths to each other. The bottom must be **both** paths added. |
 | about 0.076 | 0.00245 / (0.00245 + 0.029925) | **Correct** |
 
-**What the bug looks like:** an answer near 0.98 means the tree was read backwards (the likelihood instead of the posterior), and an answer near 0.0025 means the test result was ignored. A quick check: the posterior must move **from the prior toward** what the evidence suggests. Here it moves from 0.0025 up to 0.076, about 30 times higher, but nowhere near 0.98.
+**What the bug looks like:** an answer near 0.98 means the tree was read backwards (the likelihood instead of the posterior), and an answer equal to the prior, 0.0025, means the test result was ignored. A quick check: evidence moves the posterior **from the prior toward** what the evidence suggests. With a prior between 0 and 1, it stays at the prior only when the evidence is equally likely either way, as in 2.3(b). Here it moves from 0.0025 up to 0.076, about 30 times higher, but nowhere near 0.98.
 
 **Why "accurate" isn't enough.** Change only the prior, and the same positive test means something very different:
 
@@ -79,7 +79,7 @@ With a 1 in 400 prior, a positive means about a 1 in 13 chance. With a 5% prior,
 
 1.  Draw the tree: the prior first, then the evidence given each branch.
 2.  Multiply along each path that ends in the evidence you saw.
-3.  Posterior = the path you care about / the sum of all matching paths.
+3.  Posterior = the matching paths you care about / the sum of all matching paths.
 4.  Sanity check with counts: imagine a big round number of people and count each leaf.
 5.  For "more likely than not," compare the matching paths directly, since the bottom is the same.
 
