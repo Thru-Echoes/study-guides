@@ -32,4 +32,4 @@ $$H_0: \mu_{\text{new}} \ge \mu_{\text{existing}} \qquad H_A: \mu_{\text{new}} <
 
 ## Want 1:1 help?
 
-I'm Oliver Muellerklein, a PhD candidate at UC Berkeley, and I tutor statistics and probability one on one. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).
+I'm Oliver Muellerklein, PhD, and I tutor statistics and probability one on one. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).

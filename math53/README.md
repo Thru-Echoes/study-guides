@@ -38,4 +38,4 @@ The maximum is **10, at $(1, 3)$**, and the minimum is $-10$, at $(-1, -3)$.
 
 ## Want 1:1 help?
 
-I'm Oliver Muellerklein, a PhD candidate at UC Berkeley, and I tutor Math 53 one on one. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).
+I'm Oliver Muellerklein, PhD, and I tutor Math 53 one on one. [Book a session at OliverTutor.me](https://www.olivertutor.me/book-tutoring).
