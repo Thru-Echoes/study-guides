@@ -8,9 +8,10 @@ Free final and midterm review for UC Berkeley Data C88C (C88C), Computational St
 
 | PDF | What it is |
 |---|---|
-| [Final Practice](datac88c_uc_berkeley_final_practice_2026.pdf) | 16 problems in 6 parts, from Warm-up to Challenge, including a multi-part tree question where later parts call earlier ones. Part 5 opens with how iterator classes relate to `iter`, `next`, and `StopIteration`, and Part 6 shows the order SQL runs its clauses in and the table after each step. Step-by-step solutions for 4. 20 pages. |
+| [Final Study Plan](datac88c_final_study_plan_2026.pdf) | How to study every topic on the final, in ten steps. For each topic: a question from this term's practice final or a past exam to try first, my step-by-step questions that build the same skills, and more practice. It also covers the long questions that mix topics and which past exam questions to skip. Every question is linked. 4 pages. |
+| [Final Practice](datac88c_uc_berkeley_final_practice_2026.pdf) | 18 problems in 7 parts, from Warm-up to Challenge, ending with two long Exam Style Questions: one that chains a shared iterator, recursion, and `filter`, and one that asks about the same data first as classes and then as SQL tables. Also a multi-part tree question where later parts call earlier ones. Part 5 opens with how iterator classes relate to `iter`, `next`, and `StopIteration`, and Part 6 shows the order SQL runs its clauses in and the table after each step. Step-by-step solutions for 4. 26 pages. |
 | [Final: Iterators, map, filter, zip, and SQL](datac88c_uc_berkeley_final_iterators_sql_2026.pdf) | Deeper practice on iterators, the lazy built-ins, and SQL, written the way this term's lab and homework ask about them. 25 problems. Part 1 is "what would Python display," with tables that trace each `next` call. Part 2 is fill-in-the-blank functions that take an iterator, including `map` and `filter` with a `lambda`. Part 3 is SQL, with the table after each step, `WHERE` vs. `HAVING`, and self-joins. Step-by-step solutions for 6. 31 pages. |
-| [SQL: How a Query Runs, Step by Step](datac88c_uc_berkeley_sql_study_guide_2026.pdf) | 22 problems in 5 parts: the order a query runs in, joins, groups, comparing a table with itself, and where SQL differs from Data 8's tables. Step-by-step solutions for 5. 25 pages. |
+| [SQL: How a Query Runs, Step by Step](datac88c_uc_berkeley_sql_study_guide_2026.pdf) | 22 problems in 5 parts: the order a query runs in, joins, groups, comparing a table with itself, and where SQL differs from Data 8's tables. Step-by-step solutions for 5. 26 pages. |
 | [Walkthrough: how iterators work](datac88c_uc_berkeley_final_walkthrough_iterators_2026.md) | Problem 2.3 from the iterators guide worked in full as a readable page: the bookmark picture, why each option is right or wrong, and what the common bug looks like. |
 | [Walkthrough: SQL self-joins](datac88c_uc_berkeley_sql_walkthrough_self_joins_2026.md) | Comparing a table with itself as a readable page: why you'd join a table with itself, two copies with two names, and how to drop a row paired with itself and pairs that show up twice. |
 | [Final Tips and Pitfalls](datac88c_uc_berkeley_final_tips_and_pitfalls_2026.pdf) | The traps recent finals set, each as a short Python or SQL transcript, why it happens, and the rule. Part 1 covers how the exam asks questions, and Parts 2 to 8 go topic by topic. |
@@ -18,16 +19,17 @@ Free final and midterm review for UC Berkeley Data C88C (C88C), Computational St
 ### What the final practice covers
 
 - **Lists and mutation.** `and` and `or`, copies that share, and changing a list while you loop over it.
-- **Classes and inheritance.** Attribute lookup, ids, and a shared default list.
+- **Classes and inheritance.** Attribute lookup, ids, and a class list shared by every instance.
 - **Linked lists.** Building, filtering, and changing `Link` objects.
 - **Trees.** `t.branches` vs. `t[0]`, filling nodes, leaves, and size.
 - **Iterators.** `map` waits, `next` past the end, and each `iter` keeps its own place.
-- **SQL.** Filtering, sorting, joins, `GROUP BY`, and `HAVING`.
+- **SQL.** Filtering, sorting, joins, `GROUP BY`, `HAVING`, and why `SUM(price) / COUNT(*)` can drop the decimals.
+- **Exam style questions.** Long questions in the shape of this term's practice final, where later parts call earlier ones.
 
 ### Five traps that cost the most
 
 - **`append` and `extend` hand back `None`.** So `s.append(s.extend([4, 5]))` adds `None` to the end of `s`, and `s = s.append(x)` leaves you with `None`.
-- **`and` and `or` hand back a value, not `True` or `False`.** `0 or "hi"` is `"hi"`.
+- **`and` and `or` hand back one of their values as it is, not a new `True` or `False`.** `0 or "hi"` is `"hi"`.
 - **A child `__init__` replaces the parent's.** If the child doesn't call `super().__init__`, the parent's attributes never get set.
 - **Check for empty before you touch `.rest`.** Put `link is Link.empty` on the left of `or`.
 - **`WHERE` is for rows, and `HAVING` is for groups.** A condition with `SUM`, `COUNT`, `MAX`, or `AVG` goes in `HAVING`.
@@ -48,7 +50,7 @@ None
 
 ### Sample problems with step-by-step solutions
 
-**A tree problem (Final Practice 4.2).** Mutate `t` so that every node with fewer than `k` branches gets new leaves labeled `v` until it has exactly `k`. Return how many leaves were added. New leaves shouldn't get leaves of their own.
+**A tree problem (Final Practice 4.2).** Mutate `t` (in which no node appears twice) so that every node with fewer than `k` branches gets new leaves labeled `v` until it has exactly `k`. Return how many leaves were added. New leaves shouldn't get leaves of their own.
 
 ```python
 def fill_to(t, k, v):

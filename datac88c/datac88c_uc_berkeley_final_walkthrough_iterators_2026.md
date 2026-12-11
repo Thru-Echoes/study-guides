@@ -48,7 +48,7 @@ def gaps(t):
 
 ## Step-by-step solution
 
-**Answers:** \[A\] `x in t`, \[B\] `x - prev`, \[C\] `prev = x`. **iv.** `t` is an iterator, and an iterator can't be sliced: `t[1:]` is a `TypeError`.
+**Answers:** \[A\] `x in t` (`x in list(t)` also works, but it copies the rest of `t` first), \[B\] `x - prev`, \[C\] `prev = x`. **iv.** `t` is an iterator from `iter` or `map`, and those can't be sliced: `t[1:]` is a `TypeError`.
 
 **How you'd know to start:** "the item just before it" means you have to remember one item while you read the next. With an iterator, you can't look back, so you keep the previous item in a variable.
 
@@ -78,7 +78,7 @@ def gaps(t):
 | Choice for \[A\] | Verdict |
 |----|----|
 | `x in t` | Correct. It shares the bookmark, so it starts right after `prev`. |
-| `x in t[1:]` | Error. An iterator can't be sliced. |
+| `x in t[1:]` | Error. An iterator from `iter` or `map` can't be sliced. |
 | `x in range(len(t))` | Error. An iterator has no `len`. And `x` would be an index, not an item. |
 | `x in list(t)` | Gives the right list here, because `list(t)` takes everything after `prev`. But it copies the rest of `t` first, so it can't work on a very long or endless iterator. |
 
