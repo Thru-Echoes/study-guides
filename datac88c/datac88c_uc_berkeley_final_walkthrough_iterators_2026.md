@@ -11,7 +11,7 @@ UC Berkeley Data C88C, Fall 2026. The final is Wednesday, December 16, 11:30am t
 This term's lab and homework ask for functions that take an **iterator** `t`. The doctests then call `next(t)` to check that the function took exactly the items it needed and left the rest. Two habits help:
 
 - `for x in t:` takes items one at a time, and stops on its own when `t` runs out. A `return` inside it stops taking items right away.
-- An iterator can't be indexed, sliced, or measured with `len`. Read it with `for`, `next`, or a lazy built-in.
+- The iterators `iter`, `map`, and `filter` make can't be indexed, sliced, or measured with `len`. Read them with `for`, `next`, or a lazy built-in.
 
 ## The problem
 
