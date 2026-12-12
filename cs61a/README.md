@@ -13,67 +13,48 @@ These guides are my own and aren't affiliated with or endorsed by either course.
 | Classes, inheritance, and attributes | Final Practice, Part 2, and Tips and Pitfalls, Part 4 |
 | Linked lists (`Link`) | Final Practice, Part 3, and Tips and Pitfalls, Part 5 |
 | Trees (`Tree`, `t.branches`) | Final Practice, Part 4, and Tips and Pitfalls, Part 6 |
-| Iterators and iterator classes | Final Practice, Part 5, Tips and Pitfalls, Part 7, and the [Iterators and SQL guide](../datac88c/datac88c_uc_berkeley_final_iterators_sql_2026.pdf), Parts 1 and 2, with a [full iterator walkthrough](../datac88c/datac88c_uc_berkeley_final_walkthrough_iterators_2026.md) |
+| Iterators: `iter`, `next`, and functions that take only the items they need | Final Practice, Part 5, Tips and Pitfalls, Part 7, and the [Iterators and SQL guide](../datac88c/datac88c_uc_berkeley_final_iterators_sql_2026.pdf), Parts 1 and 2, with a [full iterator walkthrough](../datac88c/datac88c_uc_berkeley_final_walkthrough_iterators_2026.md) |
 | `map`, `filter`, and `zip` as lazy iterators | [Iterators and SQL guide](../datac88c/datac88c_uc_berkeley_final_iterators_sql_2026.pdf), Part 1 |
 | SQL: joins, `GROUP BY`, and `HAVING` | Final Practice, Part 6, Tips and Pitfalls, Part 8, and the Iterators and SQL guide, Part 3 |
 
-**Not covered here:** Scheme, interpreters, tail calls, macros, generators, and order of growth. Those are CS 61A topics that Data C88C doesn't teach this term.
+**Not covered here:** Scheme, interpreters, tail calls, macros, generators, writing iterator classes, and order of growth. Those are CS 61A topics that Data C88C doesn't teach this term.
 
-## Sample problem: an iterator class
+## Sample problem: lazy `map` and `filter`
 
-`Matchups` is an iterator over every pair of players on different teams. Each pair appears once, in list order: the first player with each later player, then the second player with each later player, and so on.
+Fill in the blanks so `big_squares(t, f)` returns an iterator over `x * x` for each item `x` of `t` for which `f(x)` is true. Nothing may be taken from `t` until an item of the result is needed. Then say what Python displays.
 
 ```python
->>> players = [('Ana', 'red'), ('Bo', 'blue'), ('Cy', 'red'), ('Di', 'blue')]
->>> m = Matchups(players)
->>> next(m)
-'Ana vs Bo'
->>> next(m)
-'Ana vs Di'
->>> next(m)
-'Bo vs Cy'
->>> list(m)
-['Cy vs Di']
+def big_squares(t, f):
+    """
+    >>> list(big_squares(iter([3, 0, 2]), lambda x: x > 0))
+    [9, 4]
+    """
+    return map(___[A]___, filter(___[B]___, t))
 ```
 
-Fill in `__next__`:
-
 ```python
-class Matchups:
-    def __init__(self, players):
-        self.players = players
-        self.i = 0
-        self.j = 1
-
-    def __iter__(self):
-        return self
-
-    def __next__(self):
-        while ___[A]___:
-            while self.j < len(self.players):
-                name1, team1 = self.players[self.i]
-                name2, team2 = self.players[self.j]
-                self.j += 1
-                if ___[B]___:
-                    return ___[C]___
-            self.i += 1
-            self.j = ___[D]___
-        raise StopIteration
+>>> def took(x):
+...     print('took', x)
+...     return x
+>>> s = big_squares(map(took, [0, 2, 0, 3, 1]), lambda x: x > 0)
+>>> next(s)
+______
+>>> def both(u):
+...     return [len(list(u)), len(list(u))]
+>>> both(s)
+______
 ```
 
 <details>
 <summary><strong>Step-by-step solution</strong></summary>
 
-**How you'd know to start:** "every pair, each once, in order" is two indices, `i` for the first player and `j` for a later one. Because `next` gives one pair and must pick up where it left off, both indices live on `self`, not in local variables.
+**How you'd know to start:** "for each item for which `f(x)` is true" is a `filter`, and "`x * x` for each" is a `map`. "Nothing may be taken until an item is needed" means don't call `list`: `map` and `filter` already wait.
 
-**Build it up.** As a plain function that prints every pair, this is two nested loops, `for i in range(len(s))` and `for j in range(i + 1, len(s))`. The iterator is the same loops, with `i` and `j` saved on `self` so that a `return` can pause them.
+1. **[A]** `lambda x: x * x`. **[B]** `f`, the test itself (`lambda x: f(x)` does the same thing).
+2. **`next(s)`.** `map` asks `filter` for one item. `filter` takes 0 (`took 0`), which fails, then 2 (`took 2`), which passes, so `map` hands back `4`. Nothing behind the 2 has been taken.
+3. **`both(s)`.** The first `list(u)` takes the rest: `took 0`, `took 3`, `took 1`, and keeps `[9, 1]`, length 2. That used `s` up, so the second `list(u)` is `[]`. The result is `[2, 0]`.
 
-1. **[A]** The first player can be anyone except the last, who has nobody after them: `self.i < len(self.players) - 1`.
-2. **[B]** Only different teams count: `team1 != team2`.
-3. **[C]** Hand back one string with `return`: `name1 + ' vs ' + name2`. With `print`, `next` would hand back `None`.
-4. **[D]** When `j` runs off the end, the next first player starts with the player right after them: `self.i + 1`. Using `0` would repeat pairs in the other order, and using `self.i` would pair a player with themselves.
-
-**Trap:** if `self.j += 1` moved below the `if` block, the `return` would leave before `j` moves, and `next(m)` would return `'Ana vs Bo'` every time, forever.
+**Trap:** a function that reads its argument all the way through twice works on a list but not on an iterator. The first full read uses the iterator up.
 
 </details>
 
