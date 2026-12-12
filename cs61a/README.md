@@ -15,7 +15,7 @@ These guides are my own and aren't affiliated with or endorsed by either course.
 | Trees (`Tree`, `t.branches`) | Final Practice, Part 4, and Tips and Pitfalls, Part 6 |
 | Iterators: `iter`, `next`, and functions that take only the items they need | Final Practice, Part 5, Tips and Pitfalls, Part 7, and the [Iterators and SQL guide](../datac88c/datac88c_uc_berkeley_final_iterators_sql_2026.pdf), Parts 1 and 2, with a [full iterator walkthrough](../datac88c/datac88c_uc_berkeley_final_walkthrough_iterators_2026.md) |
 | `map`, `filter`, and `zip` as lazy iterators | [Iterators and SQL guide](../datac88c/datac88c_uc_berkeley_final_iterators_sql_2026.pdf), Part 1 |
-| SQL: joins, `GROUP BY`, and `HAVING` | Final Practice, Part 6, Tips and Pitfalls, Part 8, and the Iterators and SQL guide, Part 3 |
+| SQL: the order a query runs in, joins, `GROUP BY` and `HAVING`, and self-joins | The [SQL study guide](../datac88c/datac88c_uc_berkeley_sql_study_guide_2026.pdf) (22 problems, with a [full self-join walkthrough](../datac88c/datac88c_uc_berkeley_sql_walkthrough_self_joins_2026.md) and a [worked example on the blog](https://www.olivertutor.me/blog-posts/sql-study-guide-data-c88c-cs-61a)), Final Practice, Part 6, Tips and Pitfalls, Part 8, and the Iterators and SQL guide, Part 3 |
 
 **Not covered here:** Scheme, interpreters, tail calls, macros, generators, writing iterator classes, and order of growth. Those are CS 61A topics that Data C88C doesn't teach this term.
 
